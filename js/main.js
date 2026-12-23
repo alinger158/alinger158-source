@@ -33,7 +33,7 @@ onScroll();
 // 主题切换：深色 / 浅色 / 莱伊拉
 const themeColor = {
   dark: '#131316',
-  light: '#ffffff',
+  light: '#faf6e8',
   laiyila: '#191430',
   starry: '#0a0c26',
 };
@@ -152,64 +152,93 @@ if (headerBar && ghLink) {
   });
 }
 
-// 文章页：正文右侧目录 + 顶部阅读进度
+// 文章页：左侧目录 + 右侧正文 + 顶部阅读进度
 const prose = document.querySelector('.article .prose');
 
 if (prose) {
+  const wrap = prose.parentNode;
+  const head = wrap.querySelector('.article__head');
+  const foot = wrap.querySelector('.article__foot');
+
   const layout = document.createElement('div');
   layout.className = 'article__layout';
-  prose.parentNode.insertBefore(layout, prose);
-  layout.appendChild(prose);
+  wrap.insertBefore(layout, head || prose);
 
   const side = document.createElement('aside');
   side.className = 'article__side';
   side.innerHTML =
-    '<div class="toc"><p class="toc__label">目录</p>' +
+    '<div class="toc"><p class="toc__label">// 目录</p>' +
     '<nav class="toc__list"></nav>' +
     '<a class="toc__back" href="../articles.html">← 全部文章</a></div>';
+
+  const main = document.createElement('div');
+  main.className = 'article__main';
+
   layout.appendChild(side);
+  layout.appendChild(main);
+
+  if (head) main.appendChild(head);
+  main.appendChild(prose);
+  if (foot) main.appendChild(foot);
 
   const list = side.querySelector('.toc__list');
   const heads = Array.prototype.slice.call(prose.querySelectorAll('h2'));
 
+  let topIndex = 0;
   const items = heads.map((head, i) => {
     if (!head.id) head.id = 'sec-' + (i + 1);
+    const label = head.textContent.trim();
+    const isSub = /^\d+\.\d+/.test(label);
+    if (isSub) head.classList.add('h-sub');
+    else topIndex += 1;
+
     const link = document.createElement('a');
-    link.className = 'toc__item';
+    link.className = 'toc__item' + (isSub ? ' toc__item--sub' : '');
     link.href = '#' + head.id;
     link.innerHTML =
       '<span class="toc__num">' +
-      ('0' + (i + 1)).slice(-2) +
+      (isSub ? '' : ('0' + topIndex).slice(-2)) +
       '</span><span>' +
-      head.textContent.trim() +
+      label +
       '</span>';
     list.appendChild(link);
     return link;
   });
 
-  if (heads.length) {
-    const spy = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const idx = heads.indexOf(entry.target);
-          items.forEach((item, i) => item.classList.toggle('is-on', i === idx));
-        });
-      },
-      { rootMargin: '-12% 0px -66% 0px' }
-    );
-    heads.forEach((head) => spy.observe(head));
-  }
-
   const bar = document.createElement('div');
   bar.className = 'readbar';
   document.body.appendChild(bar);
+
+  // 目录高亮：取视野内一条基线以上最近的章节
+  let active = -1;
+  const updateActive = () => {
+    const line = window.innerHeight * 0.24;
+    let idx = 0;
+    heads.forEach((head, i) => {
+      if (head.getBoundingClientRect().top <= line) idx = i;
+    });
+    if (idx === active) return;
+    active = idx;
+    items.forEach((item, i) => item.classList.toggle('is-on', i === idx));
+  };
 
   const updateBar = () => {
     const max = document.documentElement.scrollHeight - window.innerHeight;
     const pct = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
     bar.style.width = (pct * 100).toFixed(2) + '%';
+    updateActive();
   };
-  window.addEventListener('scroll', updateBar, { passive: true });
+
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(() => {
+      updateBar();
+      ticking = false;
+    });
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
   updateBar();
 }

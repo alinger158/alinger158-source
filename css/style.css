@@ -923,18 +923,20 @@ html[data-theme="light"] .btn--key:hover {
 
 .project__body { margin-top: clamp(36px, 6vh, 60px); }
 
-/* 文章页 */
+/* 文章页：与全站同一条左边线 */
+.article .wrap { max-width: var(--wrap); }
+
 .article__head {
-  max-width: 38em;
-  padding-bottom: 30px;
+  padding-bottom: 32px;
   border-bottom: 1px solid var(--line);
 }
 .article__title {
   margin-top: 14px;
+  max-width: 20em;
   font-family: var(--serif);
-  font-size: clamp(30px, 4.2vw, 46px);
+  font-size: clamp(32px, 4.4vw, 52px);
   font-weight: 600;
-  line-height: 1.22;
+  line-height: 1.2;
   letter-spacing: -0.015em;
   text-wrap: balance;
 }
@@ -961,22 +963,22 @@ html[data-theme="light"] .btn--key:hover {
 }
 .article__meta span:first-child::before { display: none; }
 
-/* 正文 + 右侧目录 */
+/* 正文：左目录 + 右正文 */
 .article__layout {
   display: grid;
-  grid-template-columns: minmax(0, 40em) 212px;
-  justify-content: space-between;
-  gap: 40px;
+  grid-template-columns: 232px minmax(0, 1fr);
+  gap: 44px;
   align-items: start;
 }
 .article__side {
   position: sticky;
-  top: 116px;
-  padding-top: 40px;
+  top: 104px;
+  padding-top: 6px;
 }
+.article__main { min-width: 0; }
 .toc {
-  border-left: 1px solid var(--line);
-  padding-left: 18px;
+  border-right: 1px solid var(--line);
+  padding-right: 20px;
 }
 .toc__label {
   font-family: var(--mono);
@@ -991,14 +993,21 @@ html[data-theme="light"] .btn--key:hover {
   gap: 8px;
   padding: 5px 0;
   font-size: 13px;
-  line-height: 1.5;
+  line-height: 1.55;
   color: rgba(var(--ink-rgb), 0.52);
   text-decoration: none;
-  transition: color 0.2s ease;
+  transition: color 0.2s ease, transform 0.2s ease;
 }
-.toc__item:hover { color: var(--ink); }
+.toc__item:hover {
+  color: var(--ink);
+  transform: translateX(3px);
+}
 .toc__item.is-on { color: var(--ink); }
 .toc__item.is-on .toc__num { color: var(--accent); }
+.toc__item--sub {
+  font-size: 12.5px;
+  color: rgba(var(--ink-rgb), 0.4);
+}
 .toc__num {
   font-family: var(--mono);
   font-size: 10.5px;
@@ -1034,9 +1043,9 @@ html[data-theme="light"] .btn--key:hover {
 
 /* 正文：面向长文阅读，不依赖代码块 */
 .prose {
-  max-width: 36em;
-  padding-top: 38px;
-  font-size: 17px;
+  max-width: 42em;
+  padding-top: 40px;
+  font-size: 17.5px;
   line-height: 1.95;
   letter-spacing: 0.01em;
   color: rgba(var(--ink-rgb), 0.82);
@@ -1044,17 +1053,17 @@ html[data-theme="light"] .btn--key:hover {
 }
 .prose p { margin: 0 0 1.3em; }
 .prose > p:first-child {
-  font-size: 17.5px;
+  font-size: 18px;
   color: var(--ink-soft);
 }
 .prose h2 {
   position: relative;
-  margin: 2.5em 0 0.9em;
-  padding-left: 14px;
-  font-size: 21px;
+  margin: 2.6em 0 0.9em;
+  padding-left: 16px;
+  font-size: 26px;
   font-weight: 600;
-  line-height: 1.55;
-  letter-spacing: -0.01em;
+  line-height: 1.45;
+  letter-spacing: -0.012em;
   color: var(--ink);
 }
 .prose h2::before {
@@ -1067,11 +1076,21 @@ html[data-theme="light"] .btn--key:hover {
   background: var(--accent);
 }
 .prose h2:first-child { margin-top: 0; }
+/* 4.1 / 7.1 这类二级小节：降一级，避免和章标题抢戏 */
+.prose h2.h-sub {
+  margin: 1.9em 0 0.6em;
+  padding-left: 0;
+  font-size: 20px;
+  letter-spacing: 0;
+}
+.prose h2.h-sub::before { display: none; }
+.prose h2 + h2 { margin-top: 1.5em; }
 .prose h3 {
   margin: 2em 0 0.6em;
-  font-size: 17.5px;
+  font-size: 20px;
   font-weight: 600;
   line-height: 1.6;
+  letter-spacing: -0.005em;
   color: var(--ink);
 }
 .prose strong { color: var(--ink); font-weight: 600; }
