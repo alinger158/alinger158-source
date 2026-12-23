@@ -100,6 +100,79 @@ html[data-theme="laiyila"] {
   color-scheme: dark;
 }
 
+/* 星空：莱伊拉紫色的进阶版，叠一层星野 */
+html[data-theme="starry"] {
+  --bg: #0a0c26;
+  --bg-rgb: 10, 12, 38;
+  --ink: #eef0ff;
+  --ink-rgb: 238, 240, 255;
+  --ink-soft: rgba(var(--ink-rgb), 0.8);
+  --muted: #9aa2cf;
+  --line: rgba(var(--ink-rgb), 0.16);
+  --line-soft: rgba(var(--ink-rgb), 0.09);
+  --accent: #a8b8ff;
+  --accent-ink: #0a0c26;
+  --surface: rgba(34, 30, 78, 0.72);
+  --surface-2: rgba(24, 24, 64, 0.68);
+  --hover-bg: rgba(56, 50, 112, 0.6);
+  --feature-bg:
+    radial-gradient(86% 130% at 84% 10%, rgba(168, 184, 255, 0.24), transparent 62%),
+    radial-gradient(70% 100% at 2% 106%, rgba(183, 155, 255, 0.16), transparent 64%),
+    rgba(24, 22, 62, 0.78);
+  --feature-bg-hover:
+    radial-gradient(86% 130% at 84% 10%, rgba(168, 184, 255, 0.32), transparent 62%),
+    radial-gradient(70% 100% at 2% 106%, rgba(183, 155, 255, 0.2), transparent 64%),
+    rgba(30, 27, 74, 0.82);
+  --spark: rgba(255, 255, 255, 0.75);
+  --code-key: #c9d0ff;
+  --code-num: #e8cf9a;
+  --code-str: #a6dcc4;
+  --code-fn: #9fd0ff;
+  --code-com: #7f88ae;
+  --code-type: #b7a9ff;
+  color-scheme: dark;
+}
+
+/* 星野背景层：仅星空主题显示 */
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  display: none;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(120% 95% at 50% 112%, #3b2a66 0%, #1a1846 32%, #0a0c26 62%, #04050c 100%);
+}
+html[data-theme="starry"] .sky { display: block; }
+
+.sky__nebula {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(42% 46% at 78% 12%, rgba(122, 148, 255, 0.22), transparent 70%),
+    radial-gradient(48% 42% at 12% 26%, rgba(178, 122, 255, 0.18), transparent 72%);
+}
+.sky__aurora {
+  position: absolute;
+  left: -10%;
+  top: -30%;
+  width: 120%;
+  height: 90%;
+  opacity: 0.3;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(130, 170, 255, 0.28), rgba(130, 170, 255, 0) 72%);
+}
+.sky__star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  opacity: var(--o, 0.6);
+  animation: twinkle linear infinite;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: var(--o, 0.6); }
+  50% { opacity: calc(var(--o, 0.6) * 0.35); }
+}
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 html {
@@ -244,6 +317,40 @@ body {
 
 /* 首屏 */
 .hero { padding: 14vh 0 clamp(48px, 8vh, 80px); }
+
+/* 首屏：左侧文字，右侧桌宠静态形象 */
+.hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  align-items: center;
+  gap: 48px;
+}
+.hero__pet {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero__pet-glow {
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 46%, rgba(157, 140, 255, 0.4), rgba(157, 140, 255, 0) 68%);
+  filter: blur(8px);
+}
+.hero__pet img {
+  position: relative;
+  z-index: 1;
+  width: auto;
+  height: 196px;
+  filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.35));
+  animation: pet-float 7s ease-in-out infinite;
+}
+@keyframes pet-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
 
 .kicker {
   font-family: var(--mono);
@@ -1088,6 +1195,7 @@ html[data-theme="light"] .btn--key:hover {
 .themes__sw--dark { background: #1b1b1f; }
 .themes__sw--light { background: #ffffff; }
 .themes__sw--laiyila { background: linear-gradient(135deg, #c9b3ff, #6d5bb8); }
+.themes__sw--starry { background: linear-gradient(150deg, #3b2a66, #1a1846 55%, #a8b8ff); }
 
 /* 头像 */
 .avatars {
@@ -1218,6 +1326,14 @@ html[data-theme="light"] .btn--key:hover {
   .card--feature .card__main { padding-right: 170px; }
   .card__pet { right: 26px; }
   .card__pet .pet { width: 160px; height: 160px; }
+  .hero__inner {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    justify-items: start;
+  }
+  .hero__pet { order: -1; justify-content: flex-start; }
+  .hero__pet img { height: 148px; }
+  .hero__pet-glow { width: 180px; height: 180px; }
 }
 
 @media (max-width: 760px) {
@@ -1289,4 +1405,6 @@ html[data-theme="light"] .btn--key:hover {
   .pet__layer { animation: none; }
   .pet__layer--heart { opacity: 0 !important; }
   .pet__layer--idle { opacity: 1 !important; }
+  .hero__pet img { animation: none; }
+  .sky__star { animation: none; }
 }

@@ -35,6 +35,52 @@ const themeColor = {
   dark: '#131316',
   light: '#ffffff',
   laiyila: '#191430',
+  starry: '#0a0c26',
+};
+
+// 星野背景：参考桌宠项目的星空，确定性伪随机，只生成一次
+const buildSky = () => {
+  if (document.querySelector('.sky')) return;
+
+  const sky = document.createElement('div');
+  sky.className = 'sky';
+  sky.setAttribute('aria-hidden', 'true');
+
+  const nebula = document.createElement('div');
+  nebula.className = 'sky__nebula';
+  sky.appendChild(nebula);
+
+  const aurora = document.createElement('div');
+  aurora.className = 'sky__aurora';
+  sky.appendChild(aurora);
+
+  let seed = 20261020;
+  const rnd = () => {
+    seed = (seed * 1664525 + 1013904223) % 4294967296;
+    return seed / 4294967296;
+  };
+
+  [
+    [150, 1, 2, 0.35],
+    [80, 2, 3, 0.5],
+    [24, 3, 5, 0.7],
+  ].forEach((layer) => {
+    for (let i = 0; i < layer[0]; i += 1) {
+      const star = document.createElement('i');
+      star.className = 'sky__star';
+      const size = layer[1] + rnd() * (layer[2] - layer[1]);
+      star.style.width = size.toFixed(1) + 'px';
+      star.style.height = size.toFixed(1) + 'px';
+      star.style.left = (rnd() * 100).toFixed(2) + '%';
+      star.style.top = (rnd() * 88).toFixed(2) + '%';
+      star.style.setProperty('--o', (layer[3] + rnd() * (1 - layer[3])).toFixed(2));
+      star.style.animationDuration = (5 + rnd() * 7).toFixed(1) + 's';
+      star.style.animationDelay = (-rnd() * 9).toFixed(1) + 's';
+      sky.appendChild(star);
+    }
+  });
+
+  document.body.insertBefore(sky, document.body.firstChild);
 };
 
 const headerBar = document.querySelector('.header__bar');
@@ -55,6 +101,7 @@ if (headerBar && ghLink) {
     ['dark', '深色'],
     ['light', '浅色'],
     ['laiyila', '莱伊拉'],
+    ['starry', '星空'],
   ];
 
   const buttons = options.map((option) => {
@@ -81,6 +128,7 @@ if (headerBar && ghLink) {
     } else {
       document.documentElement.dataset.theme = name;
     }
+    if (name === 'starry') buildSky();
     buttons.forEach((btn) => {
       btn.classList.toggle('is-on', btn.dataset.themeBtn === name);
     });
