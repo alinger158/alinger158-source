@@ -100,7 +100,7 @@ if (headerBar && ghLink) {
   const options = [
     ['dark', '深色'],
     ['light', '浅色'],
-    ['laiyila', '莱伊拉'],
+    ['laiyila', '淡紫色'],
     ['starry', '星空'],
   ];
 
