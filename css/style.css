@@ -926,6 +926,17 @@ html[data-theme="laiyila"] .btn--key:hover {
   color: var(--muted);
 }
 
+.hint a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.hint a:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
 .project__body { margin-top: clamp(36px, 6vh, 60px); }
 
 /* 文章页：与全站同一条左边线 */
@@ -1432,6 +1443,29 @@ html[data-theme="laiyila"] .btn--key:hover {
   color: var(--muted);
 }
 .spec dd { margin-top: 7px; font-size: 14.5px; line-height: 1.6; }
+
+/* 下载列表 */
+.dls { border: 1px solid var(--line); }
+.dls__item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 19px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.dls__item + .dls__item { border-top: 1px solid var(--line); }
+.dls__item:hover { background: var(--hover-bg); }
+.dls__os { font-size: 15px; }
+.dls__meta {
+  flex: none;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
 
 .stats {
   display: grid;
