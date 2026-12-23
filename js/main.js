@@ -151,3 +151,65 @@ if (headerBar && ghLink) {
     btn.addEventListener('click', () => applyTheme(btn.dataset.themeBtn, true));
   });
 }
+
+// 文章页：正文右侧目录 + 顶部阅读进度
+const prose = document.querySelector('.article .prose');
+
+if (prose) {
+  const layout = document.createElement('div');
+  layout.className = 'article__layout';
+  prose.parentNode.insertBefore(layout, prose);
+  layout.appendChild(prose);
+
+  const side = document.createElement('aside');
+  side.className = 'article__side';
+  side.innerHTML =
+    '<div class="toc"><p class="toc__label">目录</p>' +
+    '<nav class="toc__list"></nav>' +
+    '<a class="toc__back" href="../articles.html">← 全部文章</a></div>';
+  layout.appendChild(side);
+
+  const list = side.querySelector('.toc__list');
+  const heads = Array.prototype.slice.call(prose.querySelectorAll('h2'));
+
+  const items = heads.map((head, i) => {
+    if (!head.id) head.id = 'sec-' + (i + 1);
+    const link = document.createElement('a');
+    link.className = 'toc__item';
+    link.href = '#' + head.id;
+    link.innerHTML =
+      '<span class="toc__num">' +
+      ('0' + (i + 1)).slice(-2) +
+      '</span><span>' +
+      head.textContent.trim() +
+      '</span>';
+    list.appendChild(link);
+    return link;
+  });
+
+  if (heads.length) {
+    const spy = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const idx = heads.indexOf(entry.target);
+          items.forEach((item, i) => item.classList.toggle('is-on', i === idx));
+        });
+      },
+      { rootMargin: '-12% 0px -66% 0px' }
+    );
+    heads.forEach((head) => spy.observe(head));
+  }
+
+  const bar = document.createElement('div');
+  bar.className = 'readbar';
+  document.body.appendChild(bar);
+
+  const updateBar = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    bar.style.width = (pct * 100).toFixed(2) + '%';
+  };
+  window.addEventListener('scroll', updateBar, { passive: true });
+  updateBar();
+}

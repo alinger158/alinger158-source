@@ -931,10 +931,11 @@ html[data-theme="light"] .btn--key:hover {
 }
 .article__title {
   margin-top: 14px;
+  font-family: var(--serif);
   font-size: clamp(30px, 4.2vw, 46px);
   font-weight: 600;
-  line-height: 1.24;
-  letter-spacing: -0.03em;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 .article__meta {
@@ -959,6 +960,77 @@ html[data-theme="light"] .btn--key:hover {
   vertical-align: 3px;
 }
 .article__meta span:first-child::before { display: none; }
+
+/* 正文 + 右侧目录 */
+.article__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 40em) 212px;
+  justify-content: space-between;
+  gap: 40px;
+  align-items: start;
+}
+.article__side {
+  position: sticky;
+  top: 116px;
+  padding-top: 40px;
+}
+.toc {
+  border-left: 1px solid var(--line);
+  padding-left: 18px;
+}
+.toc__label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+.toc__item {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 8px;
+  padding: 5px 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(var(--ink-rgb), 0.52);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.toc__item:hover { color: var(--ink); }
+.toc__item.is-on { color: var(--ink); }
+.toc__item.is-on .toc__num { color: var(--accent); }
+.toc__num {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 1.9;
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+.toc__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 26px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.toc__back:hover { color: var(--ink); }
+
+/* 阅读进度条 */
+.readbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background: var(--accent);
+  z-index: 80;
+  transition: width 0.1s linear;
+}
 
 /* 正文：面向长文阅读，不依赖代码块 */
 .prose {
@@ -1419,6 +1491,8 @@ html[data-theme="light"] .btn--key:hover {
   .hero__pet { justify-content: flex-end; }
   .hero__pet img { height: 132px; }
   .hero__pet-glow { width: 132px; height: 132px; }
+  .article__layout { grid-template-columns: minmax(0, 1fr); }
+  .article__side { display: none; }
 }
 
 @media (max-width: 760px) {
