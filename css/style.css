@@ -79,39 +79,39 @@ html[data-theme="light"] {
 }
 
 html[data-theme="laiyila"] {
-  --bg: #191430;
-  --bg-rgb: 25, 20, 48;
-  --ink: #f2ecff;
-  --ink-rgb: 242, 236, 255;
-  --ink-soft: rgba(var(--ink-rgb), 0.78);
-  --muted: #a89bd2;
+  --bg: #f5f1ff;
+  --bg-rgb: 245, 241, 255;
+  --ink: #241c3f;
+  --ink-rgb: 36, 28, 63;
+  --ink-soft: rgba(var(--ink-rgb), 0.76);
+  --muted: #6d6390;
   --line: rgba(var(--ink-rgb), 0.16);
   --line-soft: rgba(var(--ink-rgb), 0.09);
-  --accent: #b79bff;
-  --accent-ink: #191430;
-  --surface: #221b3d;
-  --surface-2: #1e1836;
-  --hover-bg: #281f47;
+  --accent: #6f4fe0;
+  --accent-ink: #fbf9ff;
+  --surface: #ece5fd;
+  --surface-2: #f0eafd;
+  --hover-bg: #e9e0fc;
   --feature-bg:
-    radial-gradient(86% 130% at 84% 10%, rgba(183, 155, 255, 0.3), transparent 62%),
-    radial-gradient(70% 100% at 2% 106%, rgba(123, 212, 255, 0.14), transparent 64%),
-    #1d1738;
+    radial-gradient(86% 130% at 84% 10%, rgba(150, 118, 245, 0.2), transparent 62%),
+    radial-gradient(70% 100% at 2% 106%, rgba(110, 175, 230, 0.12), transparent 64%),
+    #fcfaff;
   --feature-bg-hover:
-    radial-gradient(86% 130% at 84% 10%, rgba(183, 155, 255, 0.4), transparent 62%),
-    radial-gradient(70% 100% at 2% 106%, rgba(123, 212, 255, 0.18), transparent 64%),
-    #241b44;
-  --spark: rgba(255, 255, 255, 0.6);
+    radial-gradient(86% 130% at 84% 10%, rgba(150, 118, 245, 0.28), transparent 62%),
+    radial-gradient(70% 100% at 2% 106%, rgba(110, 175, 230, 0.16), transparent 64%),
+    #f9f5ff;
+  --spark: rgba(var(--ink-rgb), 0.24);
   --ambient:
-    radial-gradient(54% 42% at 16% 0%, rgba(183, 155, 255, 0.26), transparent 70%),
-    radial-gradient(44% 36% at 86% 6%, rgba(123, 212, 255, 0.12), transparent 72%);
-  --shadow: 0 16px 40px rgba(8, 4, 24, 0.5);
-  --code-key: #d7a8ff;
-  --code-num: #e2c27e;
-  --code-str: #9ed8b2;
-  --code-fn: #8ec5ff;
-  --code-com: #817aa6;
-  --code-type: #b79bff;
-  color-scheme: dark;
+    radial-gradient(54% 42% at 16% 0%, rgba(168, 140, 255, 0.24), transparent 70%),
+    radial-gradient(44% 36% at 86% 6%, rgba(120, 180, 235, 0.14), transparent 72%);
+  --shadow: 0 14px 34px rgba(70, 50, 140, 0.14);
+  --code-key: #7b3fbf;
+  --code-num: #7d5406;
+  --code-str: #2f6b28;
+  --code-fn: #2a4c8c;
+  --code-com: #8a8272;
+  --code-type: #5942c4;
+  color-scheme: light;
 }
 
 /* 星空：莱伊拉紫色的进阶版，叠一层星野 */
@@ -791,12 +791,12 @@ body {
 .pet__layer--idle {
   background-image: url("../assets/daiji_sheet_hd.png");
   background-size: 300% 300%;
-  animation: petIdle 2.6s steps(1, end) infinite;
+  animation: petIdle 6s steps(1, end) infinite;
 }
 .pet__layer--heart {
   background-image: url("../assets/bixin_sheet.png");
   background-size: 200% 200%;
-  animation: petHeart 1s steps(1, end) infinite;
+  animation: petHeart 2.4s steps(1, end) infinite;
   opacity: 0;
 }
 .card--feature:hover .pet__layer--heart,
@@ -804,18 +804,20 @@ body {
 .card--feature:hover .pet__layer--idle,
 .project__hero:hover .pet__layer--idle { opacity: 0; }
 
+/* 待机：每帧 0.5s，走完一轮停在首帧歇 2s，避免抽帧感 */
 @keyframes petIdle {
   0% { background-position: 0% 0%; }
-  11.111% { background-position: 50% 0%; }
-  22.222% { background-position: 100% 0%; }
-  33.333% { background-position: 0% 50%; }
-  44.444% { background-position: 50% 50%; }
-  55.555% { background-position: 100% 50%; }
-  66.666% { background-position: 0% 100%; }
-  77.777% { background-position: 50% 100%; }
-  88.888% { background-position: 100% 100%; }
+  8.3% { background-position: 50% 0%; }
+  16.6% { background-position: 100% 0%; }
+  25% { background-position: 0% 50%; }
+  33.3% { background-position: 50% 50%; }
+  41.6% { background-position: 100% 50%; }
+  50% { background-position: 0% 100%; }
+  58.3% { background-position: 50% 100%; }
+  66.6% { background-position: 100% 100%; }
   100% { background-position: 0% 0%; }
 }
+/* 比心：4 帧 2.4s，放慢到不晃眼 */
 @keyframes petHeart {
   0% { background-position: 0% 0%; }
   25% { background-position: 100% 0%; }
@@ -905,9 +907,12 @@ body {
   color: #141210;
   filter: brightness(1.1);
 }
-html[data-theme="light"] .project__eyebrow { color: var(--pjc-d, var(--pjc)); }
+html[data-theme="light"] .project__eyebrow,
+html[data-theme="laiyila"] .project__eyebrow { color: var(--pjc-d, var(--pjc)); }
 html[data-theme="light"] .btn--key,
-html[data-theme="light"] .btn--key:hover {
+html[data-theme="light"] .btn--key:hover,
+html[data-theme="laiyila"] .btn--key,
+html[data-theme="laiyila"] .btn--key:hover {
   border-color: var(--pjc-d, var(--pjc));
   background: var(--pjc-d, var(--pjc));
   color: #ffffff;
@@ -1522,7 +1527,7 @@ html[data-theme="light"] .btn--key:hover {
 }
 .themes__sw--dark { background: #1b1b1f; }
 .themes__sw--light { background: #ffffff; }
-.themes__sw--laiyila { background: linear-gradient(135deg, #c9b3ff, #6d5bb8); }
+.themes__sw--laiyila { background: linear-gradient(135deg, #efe7ff, #a98cf5); }
 .themes__sw--starry { background: linear-gradient(150deg, #3b2a66, #1a1846 55%, #a8b8ff); }
 
 /* 头像 */

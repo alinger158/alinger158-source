@@ -34,7 +34,7 @@ onScroll();
 const themeColor = {
   dark: '#131316',
   light: '#faf6e8',
-  laiyila: '#191430',
+  laiyila: '#f5f1ff',
   starry: '#0a0c26',
 };
 
@@ -141,9 +141,9 @@ if (headerBar && ghLink) {
     }
   };
 
-  let savedTheme = 'dark';
+  let savedTheme = 'laiyila';
   try {
-    savedTheme = localStorage.getItem('theme') || 'dark';
+    savedTheme = localStorage.getItem('theme') || 'laiyila';
   } catch (e) {}
   applyTheme(savedTheme, false);
 
