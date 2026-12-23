@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QBTI · A5 双面卡片</title>
+<style>
+  :root{
+    --ink:#20382a;
+    --green:#315c44;
+    --soft:#70866a;
+    --line:rgba(49,92,68,.28);
+    --paper:#f6f7ed;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:radial-gradient(120% 90% at 50% -10%, #fbfcf4 0%, #f2f5e9 42%, #e8eddf 76%, #e2e8d8 100%);min-height:100vh;color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}
+  .toolbar{
+    position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:20px;
+    padding:14px 24px;background:linear-gradient(180deg,rgba(250,251,244,.94),rgba(250,251,244,.66) 70%,rgba(250,251,244,0));
+    backdrop-filter:blur(10px);
+  }
+  .toolbar h1{margin:0;font-size:17px;letter-spacing:.04em}
+  .toolbar p{margin:4px 0 0;font-size:11px;color:#607060;line-height:1.6}
+  .toolbar button{border:0;background:var(--green);color:#fff;padding:10px 18px;font:700 12px inherit;cursor:pointer;white-space:nowrap}
+  #cards{display:flex;flex-direction:column;align-items:center;gap:8mm;padding:8mm}
+  .sheet{
+    position:relative;width:216mm;height:154mm;flex:0 0 auto;overflow:hidden;background:var(--paper);
+    border-radius:2.4mm;box-shadow:0 2mm 5mm rgba(38,62,44,.06),0 0 0 .3mm rgba(49,92,68,.06);
+    break-after:page;page-break-after:always;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  .sheet:last-child{break-after:auto;page-break-after:auto}
+  .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+  .safe{position:absolute;inset:10mm 12mm 9mm;display:flex;flex-direction:column;min-height:0}
+  .card-header{
+    flex:0 0 10mm;height:10mm;display:flex;align-items:flex-start;justify-content:space-between;gap:5mm;
+    padding-bottom:2mm;border-bottom:.3mm solid var(--line);
+  }
+  .brand{display:flex;align-items:baseline;gap:2.4mm;white-space:nowrap}
+  .brand b{font-family:"Arial Black",Impact,sans-serif;font-size:13pt;letter-spacing:.05em;color:var(--green)}
+  .brand span{font-size:8pt;font-weight:700;letter-spacing:.12em}
+  .meta{text-align:right;font-size:6.8pt;line-height:1.55;letter-spacing:.1em;color:#56705c;text-transform:uppercase}
+  .quick-index{display:flex;align-items:center;gap:2mm;text-align:right;line-height:1}
+  .quick-index span{font-family:Arial,"Microsoft YaHei",sans-serif;font-size:5.5pt;line-height:1.45;letter-spacing:.1em;color:#667b63}
+  .quick-index b{display:block;min-width:12mm;padding:1.2mm 1.5mm 1mm;border:.35mm solid #64805f;font-family:"Arial Black",Arial,sans-serif;font-size:18pt;line-height:1;text-align:center;letter-spacing:.03em;color:#315c44;background:rgba(255,255,255,.38)}
+  .card-footer{
+    flex:0 0 6mm;height:6mm;display:flex;align-items:flex-end;justify-content:space-between;gap:6mm;
+    padding-top:1.5mm;border-top:.25mm solid var(--line);font-size:6.6pt;line-height:1.4;color:#627364;
+  }
+  .card-footer .folio{white-space:nowrap;letter-spacing:.1em}
+
+  .question-grid{display:grid;grid-template-columns:repeat(3,1fr);flex:1;min-height:0;margin:3mm 0 2mm}
+  .q-item{min-width:0;min-height:0;padding:0 4.5mm;border-right:.25mm dashed rgba(49,92,68,.25)}
+  .q-item:first-child{padding-left:0}
+  .q-item:last-child{padding-right:0;border-right:0}
+  .q-top{display:flex;align-items:baseline;justify-content:space-between;gap:2mm}
+  .q-no{font-family:Georgia,"Times New Roman",serif;font-size:23pt;line-height:1;color:#738c68}
+  .q-group{font-size:6.8pt;letter-spacing:.08em;color:#607660}
+  .q-title{margin:2.8mm 0 0;font-size:12pt;line-height:1.45;font-weight:800;letter-spacing:.01em}
+  .options{display:flex;flex-direction:column;gap:3.7mm;margin-top:4.2mm}
+  .option{display:grid;grid-template-columns:4.4mm 4.2mm 1fr;align-items:start;gap:1.3mm;font-size:11.9pt;line-height:1.55}
+  .box{display:block;width:4.2mm;height:4.2mm;margin-top:.55mm;border:.34mm solid #526c55;background:rgba(255,255,255,.38)}
+  .letter{font-family:Arial,sans-serif;font-size:8.9pt;font-weight:800;color:#526c55;padding-top:.25mm}
+
+  .result-main{display:grid;grid-template-columns:66mm 1fr;gap:7mm;flex:1;min-height:0;padding:4mm 0 2mm}
+  .result-left{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;padding-right:6.5mm;border-right:.3mm solid var(--line)}
+  .result-code{font-family:Arial,sans-serif;font-size:8.5pt;font-weight:800;letter-spacing:.18em;color:var(--green)}
+  .edition{display:inline-block;margin-top:2mm;padding:1mm 1.8mm .8mm;border:.25mm solid #668063;font-size:6.4pt;line-height:1;letter-spacing:.12em;color:#526d53}
+  .result-name{margin:3.4mm 0 0;font-size:25pt;line-height:1.17;letter-spacing:.015em;font-weight:900;color:#244b34}
+  .result-name.long{font-size:22pt}
+  .result-en{margin-top:1.8mm;font-family:Arial,sans-serif;font-size:6.2pt;line-height:1.4;letter-spacing:.11em;color:#71806d;text-transform:uppercase}
+  .tagline{margin:4mm 0 0;padding-left:2.5mm;border-left:1mm solid #6f8c62;font-size:11.2pt;line-height:1.52;font-weight:800;color:#2a4432}
+  .chips{display:flex;flex-wrap:wrap;gap:1.4mm;margin-top:3.2mm}
+  .chip{padding:1.1mm 1.7mm .9mm;background:rgba(255,255,255,.44);border:.22mm solid rgba(49,92,68,.32);font-size:7.3pt;line-height:1.25;color:#4d664f}
+  .axis{margin-top:3.4mm;font-size:7.8pt;line-height:1.55;color:#5b705d}
+  .meme{margin-top:auto;padding:2.6mm 2.8mm;background:rgba(49,92,68,.065);border-top:.35mm solid #78906e;font-size:8.5pt;line-height:1.55;color:#405d46}
+  .meme b{display:block;margin-bottom:.9mm;font-size:6.8pt;letter-spacing:.14em;color:#6a7e64}
+  .result-right{min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:space-between}
+  .sec-title{display:flex;align-items:center;gap:2mm;margin:0 0 1.9mm;font-size:8pt;font-weight:800;letter-spacing:.15em;color:#657c60}
+  .sec-title:after{content:"";height:.22mm;flex:1;background:rgba(49,92,68,.2)}
+  .profile{margin:0;font-size:13.1pt;line-height:1.8;text-align:justify;color:#273e2e}
+  .bill{margin-top:3.6mm;padding:2.6mm 3mm;background:rgba(255,255,255,.42);border:.25mm solid rgba(49,92,68,.2)}
+  .bill b{display:block;margin-bottom:.8mm;font-size:7.2pt;letter-spacing:.12em;color:#71816b}
+  .bill span{font-size:10.5pt;line-height:1.55;color:#415b45}
+  .advice-title{margin-top:3.8mm}
+  .advice{list-style:none;margin:0;padding:0;counter-reset:advice}
+  .advice li{position:relative;counter-increment:advice;margin-top:2.2mm;padding-left:7mm;font-size:11.1pt;line-height:1.6;color:#314b37}
+  .advice li:before{content:"0" counter(advice);position:absolute;left:0;top:.05mm;font-family:Georgia,serif;font-size:10.7pt;color:#799071}
+  .hidden-card .result-code,.hidden-card .result-name{color:#80632e}
+  .hidden-card .tagline{border-left-color:#a88b4d}
+  .hidden-card .edition{border-color:#a88b4d;color:#80632e}
+  .hidden-card .quick-index b{border-color:#a88b4d;color:#80632e}
+
+  .crop{position:absolute;inset:0;pointer-events:none;z-index:5;background:
+    linear-gradient(#475247,#475247) left 0 top 3mm/2.3mm .16mm no-repeat,
+    linear-gradient(#475247,#475247) left 3mm top 0/.16mm 2.3mm no-repeat,
+    linear-gradient(#475247,#475247) right 0 top 3mm/2.3mm .16mm no-repeat,
+    linear-gradient(#475247,#475247) right 3mm top 0/.16mm 2.3mm no-repeat,
+    linear-gradient(#475247,#475247) left 0 bottom 3mm/2.3mm .16mm no-repeat,
+    linear-gradient(#475247,#475247) left 3mm bottom 0/.16mm 2.3mm no-repeat,
+    linear-gradient(#475247,#475247) right 0 bottom 3mm/2.3mm .16mm no-repeat,
+    linear-gradient(#475247,#475247) right 3mm bottom 0/.16mm 2.3mm no-repeat;
+  }
+  .preview-mode{background:radial-gradient(120% 90% at 50% -10%, #fbfcf4 0%, #f2f5e9 42%, #e8eddf 76%, #e2e8d8 100%)}
+  .preview-mode .toolbar{display:none}
+  .preview-mode #cards{display:grid;grid-template-columns:repeat(3,max-content);justify-content:center;align-items:start;gap:6mm;padding:6mm}
+  .preview-mode .sheet{display:none;zoom:.48;box-shadow:0 2mm 5mm rgba(38,62,44,.06)}
+  .preview-mode .sheet.preview-show{display:block}
+  @media screen and (max-width:700px){
+    .sheet{zoom:var(--fit,1)}
+    #cards{align-items:center;gap:4mm;padding:4mm 0}
+    .preview-mode #cards{grid-template-columns:1fr;justify-items:center;gap:4mm;padding:4mm 0}
+    .preview-mode .sheet{zoom:var(--fit,1)}
+  }
+  @page{size:216mm 154mm;margin:0}
+  @media screen{.crop{display:none}}
+  @media print{
+    html,body{width:216mm;margin:0;padding:0;background:transparent}
+    .toolbar{display:none!important}
+    #cards{display:block;padding:0;margin:0}
+    .sheet{margin:0;box-shadow:none;border-radius:0}
+  }
+  @media (max-width:700px){
+    .toolbar{align-items:flex-start;padding:12px 14px}
+    .toolbar p{max-width:420px}
+    #cards{padding:4mm 2mm;align-items:center;overflow-x:hidden}
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <div>
+    <h1>QBTI · A5 双面卡片</h1>
+    <p>23 款正面 + 1 款通用背面，共 46 页。成品尺寸 210 × 148 mm，含 3 mm 出血；打印选“实际大小 / 100%”，双面短边翻转。</p>
+  </div>
+  <button type="button" onclick="window.print()">打印 / 导出 PDF</button>
+</div>
+<main id="cards"></main>
+<script>
+(function(){
+  "use strict";
+  var questions=[
+    {g:"压岁钱篇",q:"过年收到 5000 块压岁钱，你的第一反应是？",o:["秒转定期，一分不动，稳。","冲那个犹豫了三个月的购物车，种草不能白种。","先把花呗填平，剩下的再说。","2000 存、1000 投资自己、2000 今晚吃好的。"]},
+    {g:"压岁钱篇",q:"你会给这笔钱定使用计划吗？",o:["做预算表，精确到个位数，还留了一列备注。","心里大概有个数，执行起来看心情。","计划赶不上变化，花完再复盘。","不计划，反正最后都会变成外卖。"]},
+    {g:"压岁钱篇",q:"如果这笔钱只能拿来「投资」，你投哪？",o:["银行定期或稳健理财，睡得着最重要。","报课、考证、买书，投资大脑。","演唱会门票或者游戏皮肤，投资快乐。","放余额宝，随时能取才有安全感。"]},
+    {g:"日常消费篇",q:"早八路上，咖啡和奶茶你怎么解决？",o:["9.9 的券不出我不喝，原价是智商税。","每天一杯，续命是刚需不是消费。","有券就囤，冰箱里三杯还没拆封。","自带保温杯，白开水加枸杞。"]},
+    {g:"日常消费篇",q:"生活费到账那天，你的动作是？",o:["先划固定比例进「动不了」的账户。","先交房租话费，剩下的按周分。","随便花，月底自有天收。","先把想买的清一遍，剩下才叫生活费。"]},
+    {g:"日常消费篇",q:"记账这件事，你的状态是？",o:["每天记，月底复盘，Excel 里还有公式。","大额会记，小额随缘。","从不记，钱怎么没的至今是悬案。","下了记账 App，连续打开过三天。"]},
+    {g:"购物心理篇",q:"直播间弹出「最后 3 分钟」，你？",o:["手比脑子快，先付款再思考。","加购物车，冷静 24 小时再决定。","凑满减，顺手加三件不知道干嘛的。","划走，主播的眼泪和我无关。"]},
+    {g:"购物心理篇",q:"同学群里人手一个的新玩意儿，你？",o:["必须拥有，不然聊天都插不上话。","有点心动，先查三天评测和价格。","无感，我需要了才买。","等他们玩腻了，收个二手的。"]},
+    {g:"购物心理篇",q:"买衣服时，你最看重的是？",o:["便宜，同款直接买三个颜色。","品牌和质感，贵一点也值。","百搭耐穿，一件顶五件。","看眼缘，喜欢就买，不管穿几次。"]},
+    {g:"购物心理篇",q:"收到一件不太满意的快递，你？",o:["嫌麻烦，直接塞进衣柜吃灰。","坚决退，运费自己贴也退。","凑合着用，下次长记性。","挂二手平台卖掉，卖不掉就送人。"]},
+    {g:"突发状况篇",q:"手机摔了要 2000 修，你余额只有 500。",o:["分期或者借呗先修，没手机活不了。","胶带粘一下先用着，等下个月生活费。","找朋友周转，下个月立马还。","先买个二手备用机顶着。"]},
+    {g:"突发状况篇",q:"如果下个月生活费突然减半，你会？",o:["提前拉表，砍掉所有非必要开支。","焦虑三天，然后慢慢适应。","肯定不够花，只能找家里或者借钱。","把囤的泡面和券全翻出来，能扛。"]},
+    {g:"突发状况篇",q:"你有「应急备用金」这个概念吗？",o:["有，够三到六个月开销，还单独开了张卡。","有概念，但还没存够。","没有，活在当下最重要。","有，但上个月刚被购物节吃掉了。"]},
+    {g:"突发状况篇",q:"对「超前消费」（花呗、白条、分期）的态度？",o:["坚决不用，有多少花多少。","只真急的时候用，从不拖到最后一天。","习惯了分期，反正每个月都还得上。","被利息教育过一次，现在能不用就不用。"]},
+    {g:"最后一道",q:"现在白给你 1000 块，只能选一样，你要？",o:["存起来，当没这回事。","买点一直舍不得买的，犒劳自己。","请朋友吃一顿，快乐要分享。","买工具、买课，让自己更值钱。"]}
+  ];
+  var types=[
+    {key:"TL-P",code:"QBTI-11",name:"券后诸葛亮",en:"THE COUPON STRATEGIST",edition:"常规人格",axis:"克制 × 排面 / 主维度：计划",tl:"原价，是对没做功课的人的惩罚。",tags:["比价三维建模","优惠券档案馆","购物车冷静期"],profile:"你手机里有一个专门的相册，存的全是截图——不是自拍，是历史低价。别人买东西靠心动，你靠交叉验证：三个平台、两家比价工具、一条差评都不放过。你不是没钱，你是不允许自己买贵。",bill:"年度账单预测：成交 87 单，退货 0 单，省下的钱够再买一台同款。",advice:["省下来的钱要真的转进卡里，别变成「下一个更便宜的目标」。","每个月允许自己原价买一次刚需，练习不心疼。","比价超过 20 分钟就直接下单，你的时间也标着价。"],meme:"你的搜索记录：「XX 平替」「XX 历史最低」「XX 值不值得买」"},
+    {key:"TL-S",code:"QBTI-12",name:"平替鉴赏家",en:"THE ALTERNATIVE CONNOISSEUR",edition:"常规人格",axis:"克制 × 排面 / 主维度：蓄水",tl:"不是买不起，是正品不值这个价。",tags:["同源工厂挖掘机","质感优先","反品牌税"],profile:"你能一眼看出这件衣服的走线值不值 899，也能在批发网站上翻到同源工厂。你把消费当成解谜：花小钱，办大事，还要看起来毫不费力。你的快乐来自「我知道内幕」。",bill:"年度账单预测：单品均价 128 元，穿出来的气质 1280 元。",advice:["有些东西确实一分钱一分货，比如鞋和床。","平替买多了也是浪费，算总账别只算单价。","偶尔为设计本身付费，那不叫智商税。"],meme:"你的口头禅：「这个是同厂的」「代工厂其实是一家」"},
+    {key:"TL-F",code:"QBTI-13",name:"精致穷·持证",en:"CERTIFIED ELEGANTLY BROKE",edition:"常规人格",axis:"克制 × 排面 / 主维度：排面",tl:"卡里三位数，身上四位数。",tags:["只贵在看得见的地方","奶茶可以省包不行","账单刺客"],profile:"你的省钱是有方向的：奶茶可以喝最便宜的，包必须是那个牌子。你愿意为「被看见的部分」付费，也愿意为它吃半个月食堂。你不觉得苦，因为镜子里的自己很值。",bill:"年度账单预测：餐饮支出下降 34%，穿搭支出上升 210%。",advice:["给自己设一个「看得见预算」，超了就等下个月。","省什么都别省到身体上。","你的价值不由那只包决定，但它确实让你开心，那就别内耗。"],meme:"朋友圈九宫格：前八张精修，第九张是食堂。"},
+    {key:"TL-R",code:"QBTI-14",name:"体面守门员",en:"THE DIGNITY GOALKEEPER",edition:"常规人格",axis:"克制 × 排面 / 主维度：抗风险",tl:"可以花，但不能欠。",tags:["零负债信仰","排面自费","抗诱惑门将"],profile:"你不是不心动，你是心动之后还要看一眼余额。你把「体面」和「欠钱」分得特别清：想要的东西可以买，但必须是自己兜里的钱。朋友替你买单，你会记着，下次一定还。",bill:"年度账单预测：分期笔数 0，催收电话 0，睡踏实的夜晚 365。",advice:["不欠钱很好，但别把「不敢花」当美德。","该投资自己的时候别抠门。","允许自己有一次完全没理由的消费。"],meme:"你的记账备注：「这笔是奖励」「这笔是必须」「这笔是手滑」"},
+    {key:"TR-I",code:"QBTI-21",name:"首发战神",en:"THE DAY-ONE WARRIOR",edition:"常规人格",axis:"冲动 × 排面 / 主维度：冲动",tl:"抢在所有人前面下单，包括后悔。",tags:["手速优先于理智","预售即开战","后悔但下次还来"],profile:"你有一套完整的抢购流程：定闹钟、提前登录、手指悬在屏幕上。你不是不知道会后悔，你只是更怕错过。拆快递那三分钟，是你人生性价比最高的三分钟。",bill:"年度账单预测：预售定金 19 笔，其中 6 笔忘了付尾款。",advice:["预售定金单独记账，别当它不存在。","下单前问一句：没有优惠我也会买吗？","把「抢到」的快乐和「拥有」的快乐分开。"],meme:"你的相册：拆快递现场 200 张，真正用起来的 3 张。"},
+    {key:"TR-E",code:"QBTI-22",name:"情绪价值采购员",en:"THE MOOD PURCHASER",edition:"常规人格",axis:"冲动 × 排面 / 主维度：情绪",tl:"我买的不是东西，是今天撑下去的理由。",tags:["情绪先行","为氛围付费","快乐计价器"],profile:"你有一套隐秘的消费逻辑：不开心要买，开心更要买。一杯奶茶不是为了喝，是为了给今天画个句号。你的账单不好看，但你的情绪曲线异常平稳。",bill:"年度账单预测：奶茶 214 杯，其中 180 杯备注「奖励自己」。",advice:["情绪消费没问题，但给它一个上限，比如每月 300。","至少培养两个不花钱的安慰方式。","记下「买完还是难过」的单子，下次别买。"],meme:"你的购物车分组：「今天很累」「今天很棒」「今天算了」"},
+    {key:"TR-F",code:"QBTI-23",name:"排面守恒定律",en:"THE FACE-KEEPER",edition:"常规人格",axis:"冲动 × 排面 / 主维度：排面",tl:"我的钱没有消失，它变成了我的气场。",tags:["场合优先","体面刚需","社交投资"],profile:"你花钱有一套场合逻辑：见人要体面，聚会不能缩，礼物必须拿得出手。你不觉得这叫虚荣，你认为这是维护关系的成本。你的账本很难看，但你的人缘很好。",bill:"年度账单预测：请客 41 次，被回请 38 次，净亏 -3 顿。",advice:["排面可以摊薄，不必每次都顶格。","真朋友不会因为一顿饭看轻你。","留一笔「只为自己花」的钱。"],meme:"你的口头禅：「这顿我来」「别抢了别抢了」"},
+    {key:"TR-R",code:"QBTI-24",name:"有底气的莽",en:"THE CONFIDENT SPENDER",edition:"常规人格",axis:"冲动 × 排面 / 主维度：抗风险",tl:"不是乱花，是知道自己扛得住。",tags:["敢花敢赚","风险耐受高","现金流自信"],profile:"你敢在没攒够的时候买大件，因为你相信自己能挣回来。你的底气不是家里给的，是那句「我下个月肯定能搞定」——而且大多数时候，你真的搞定了。",bill:"年度账单预测：大额支出 5 笔，全部在下个季度还清。",advice:["自信是资产，但请留三个月缓冲。","把「肯定能搞定」写成计划，别只写在脑子里。","一次黑天鹅就能吃掉三年的底气。"],meme:"你的心理活动：「先买，钱会自己想办法」"},
+    {key:"BL-S",code:"QBTI-31",name:"电子貔貅",en:"THE DIGITAL PIXIU",edition:"常规人格",axis:"克制 × 实用 / 主维度：蓄水",tl:"只进不出，服务器都替我存款。",tags:["储蓄本能","反消费主义","余额安全感"],profile:"你的银行卡像一只闭着嘴的貔貅。你不是买不起，是「花出去」这个动作本身让你不适。你从促销页面滑过去的样子，像一个看破红尘的人。",bill:"年度账单预测：支出占收入 41%，剩下 59% 在账户里安静躺着。",advice:["钱躺着会缩水，至少让它跑赢通胀。","省下来的时间，也花一点在自己身上。","试着每月「浪费」100 块，练习松弛感。"],meme:"你的消费观：不买，立省 100%。"},
+    {key:"BL-P",code:"QBTI-32",name:"人间计算器",en:"THE HUMAN CALCULATOR",edition:"常规人格",axis:"克制 × 实用 / 主维度：计划",tl:"三秒内报出每克单价，还能顺手算运费。",tags:["单位价格本能","Excel 人格","决策不靠感觉"],profile:"你买东西前会在脑子里跑一遍公式：单价、运费、使用频次、折旧年限。你的购物车很干净，因为不需要的东西根本进不来。别人问值不值，你能直接给出一张表。",bill:"年度账单预测：退货率 3%，闲置率 4%，后悔率 0%。",advice:["有些快乐算不出单位价格。","别让「最优解」拖住你，有时候差不多就行。","给情绪留一栏预算，写在最后一列。"],meme:"你的聊天记录：一张 Excel 截图，配文「我算过了」"},
+    {key:"BL-R",code:"QBTI-33",name:"风险绝缘体",en:"THE RISK INSULATOR",edition:"常规人格",axis:"克制 × 实用 / 主维度：抗风险",tl:"天塌下来，我有备用金。",tags:["三个月缓冲","保险思维","应急包人格"],profile:"你的备忘录里有一张「最坏情况清单」：失业、生病、设备报废，每一项后面都跟着一个数字。你不是悲观，你是提前把最难走的那条路铺平了。",bill:"年度账单预测：应急支出 2 笔，均未动用信用卡。",advice:["备用金够了，就该往上加一点进攻性。","别把所有风险都自己扛，保险也是一种工具。","允许计划之外的好事发生。"],meme:"你的座右铭：「可以不用，但不能没有」"},
+    {key:"BL-F",code:"QBTI-34",name:"隐藏体面人",en:"THE HIDDEN ELEGANT",edition:"常规人格",axis:"克制 × 实用 / 主维度：排面",tl:"嘴上说无所谓，心里其实很在意。",tags:["低调但讲究","隐性排面","怕被说虚荣"],profile:"你会说「随便穿穿」，但那件毛衣是走了三家店才决定的。你不追显眼的 logo，但在意质感和场合是否得体。你的体面藏在细节里，懂的人才看得出来。",bill:"年度账单预测：单价不高，但每件都穿了三年以上。",advice:["承认自己在乎，一点也不丢人。","该显摆的时候显摆一下，没人会扣你分。","别为了「看起来不虚荣」委屈自己。"],meme:"你的口头禅：「随便买的」「真的不贵」"},
+    {key:"BR-I",code:"QBTI-41",name:"满减特种兵",en:"THE DISCOUNT COMMANDO",edition:"常规人格",axis:"冲动 × 实用 / 主维度：冲动",tl:"为了省 20，花了 200，还觉得自己赢了。",tags:["凑单成瘾","优惠券战术","战果驱动"],profile:"你打开购物 App 的第一件事是看有没有券。为了满 300 减 50，你能精准找到那件 30 块的东西凑进去，哪怕它毫无用处。你享受的不是商品，是「我赢了」的那一秒。",bill:"年度账单预测：凑单商品 63 件，实际使用 4 件。",advice:["凑单前先问：不凑的话我会买吗？","把省下的钱单独转出去，否则等于没省。","优惠是商家放的钩子，不是你的战绩。"],meme:"你的状态：「还差 18 块，随便加点什么」"},
+    {key:"BR-E",code:"QBTI-42",name:"平价快乐批发商",en:"THE BARGAIN JOY WHOLESALER",edition:"常规人格",axis:"冲动 × 实用 / 主维度：情绪",tl:"9 块 9 买一整天好心情，这买卖不亏。",tags:["小确幸驱动","低价高频","快乐经济学"],profile:"你不追求大件，你追求「今天有点小惊喜」。一杯、一支、一个盲盒，单价低到不用犹豫，快乐却来得特别快。你的幸福密度很高，账单金额却不高。",bill:"年度账单预测：单笔均价 13.4 元，全年 400 多笔小快乐。",advice:["小额高频也要汇总看，一年也是四位数。","快乐可以更便宜，散步和晒太阳免费。","别拿「反正不贵」当免检通道。"],meme:"你的购物车：「9.9 包邮」「第二件半价」「买三免一」"},
+    {key:"BR-F",code:"QBTI-43",name:"暗搓搓显摆",en:"THE SUBTLE SHOW-OFF",edition:"常规人格",axis:"冲动 × 实用 / 主维度：排面",tl:"不买贵的，但必须被看见。",tags:["社交可见度","性价比式炫耀","点赞驱动"],profile:"你不会买奢侈品，但你会在意这条裙子在照片里好不好看。你的消费决策里有个隐藏变量：发出去能有多少赞。你不铺张，但你需要回应。",bill:"年度账单预测：拍照专用单品 27 件，日常复穿 6 件。",advice:["买之前想一下：不发朋友圈我还会买吗？","赞是别人的，账单是你的。","找到那种不需要观众也喜欢的东西。"],meme:"你的动作：拍完照，把衣服塞回衣柜。"},
+    {key:"BR-R",code:"QBTI-44",name:"月底冲刺选手",en:"THE MONTH-END SPRINTER",edition:"常规人格",axis:"冲动 × 实用 / 主维度：抗风险",tl:"余额 12 元，也能活出仪式感。",tags:["极限生存","碎片化预算","乐观主义"],profile:"你有一种罕见的能力：把最后 50 块花出 500 块的排面。你熟悉每一个一元购，也知道哪家便利店晚上八点打折。月底的你，是整个宿舍最会过日子的人。",bill:"年度账单预测：月末三天支出占全月 31%，主要流向泡面和解压玩具。",advice:["前 10 天就存钱，别指望月底有剩。","把「极限操作」的精力换成提前规划。","你已经很会省了，缺的只是一点缓冲。"],meme:"你的搜索记录：「10 块钱吃什么」「泡面 100 种做法」"},
+    {key:"X-0",code:"QBTI-00",name:"一键复读机",en:"THE ONE-TRICK REPEATER",edition:"隐藏人格",axis:"特殊答题模式 / 15 题全选同一项",tl:"15 题同一个选项，你到底在坚持什么。",tags:["全票通过","行为艺术","拒绝内耗"],profile:"你全程没有犹豫，也没有看题。你要么是手滑，要么是那种决定了就不回头的人。不管哪一种，这份报告都值得裱起来。",bill:"年度账单预测：无法预测，因为你根本没在选。",advice:["认真再做一次。","真的，再做一次。","好吧，你赢了。"],meme:"你的答题策略：闭眼，连点，交付命运。",hidden:true},
+    {key:"X-99",code:"QBTI-99",name:"薛定谔的钱包",en:"SCHRODINGER'S WALLET",edition:"隐藏人格",axis:"特殊答题模式 / 六维全部落在中段",tl:"每一维都不高不低，打开之前不知道有没有钱。",tags:["六边形战士","极度均衡","无法归类"],profile:"你是最稀缺的那种人：六个维度全部落在中间。你不极端省钱，也不疯狂剁手；你有计划，但也常常破功。你的钱包在观测之前，处于有钱和没钱的叠加态。",bill:"年度账单预测：支出与收入几乎持平，误差不超过 200。",advice:["均衡是优点，但你需要一个明确目标。","稍微偏一点，人生才有斜率。","保持，你已经比大多数人清醒。"],meme:"你的状态：不富不穷，不慌不忙，不上不下。",hidden:true}
+  ];
+  var root=document.getElementById("cards");
+  function pad(n){return n<10?"0"+n:""+n}
+  function crops(){return '<i class="crop" aria-hidden="true"></i>'}
+  function back(id){return '<section class="sheet back" id="'+id+'"><img class="bg" src="qbti-card-assets/back-bg.jpg" alt="智能金融协会卡片背面">'+crops()+'</section>'}
+  function header(meta){return '<header class="card-header"><div class="brand"><b>QBTI</b><span>消费人格鉴定所</span></div><div class="meta">'+meta+'</div></header>'}
+  function footer(left,right){return '<footer class="card-footer"><span>'+left+'</span><span class="folio">'+right+'</span></footer>'}
+  function questionCard(group){
+    var start=group*3,items="";
+    for(var j=0;j<3;j++){
+      var index=start+j,q=questions[index],opts="";
+      q.o.forEach(function(text,k){opts+='<div class="option"><i class="box"></i><b class="letter">'+"ABCD"[k]+'</b><span>'+text+'</span></div>'});
+      items+='<article class="q-item"><div class="q-top"><span class="q-no">'+pad(index+1)+'</span><span class="q-group">'+q.g+'</span></div><h2 class="q-title">'+q.q+'</h2><div class="options">'+opts+'</div></article>';
+    }
+    var num=pad(group+1);
+    return '<section class="sheet front question-card" id="q'+(group+1)+'-front"><img class="bg" src="qbti-card-assets/front-bg.jpg" alt=""><div class="safe">'+header('QUESTION CARD '+num+' / 05<br>Q'+pad(start+1)+' — Q'+pad(start+3))+'<div class="question-grid">'+items+'</div>'+footer('请凭第一反应作答，每题单选 · 结果仅供娱乐与自我观察参考','第 '+num+' / 05 张 · 共 15 题')+'</div>'+crops()+'</section>';
+  }
+  function resultCard(t,index){
+    var chips=t.tags.map(function(tag){return '<span class="chip">'+tag+'</span>'}).join("");
+    var advice=t.advice.map(function(text){return '<li>'+text+'</li>'}).join("");
+    return '<section class="sheet front result-card '+(t.hidden?'hidden-card':'')+'" id="r-'+t.key+'-front"><img class="bg" src="qbti-card-assets/front-bg.jpg" alt=""><div class="safe"><header class="card-header"><div class="brand"><b>QBTI</b><span>消费人格鉴定所</span></div><div class="quick-index"><span>QUICK FIND<br>速查编号</span><b>'+t.code.split("-")[1]+'</b></div></header><div class="result-main"><div class="result-left"><div class="result-code">'+t.code+'</div><span class="edition">'+t.edition+'</span><h2 class="result-name '+(t.name.length>=7?'long':'')+'">'+t.name+'</h2><div class="result-en">'+t.en+'</div><div class="tagline">'+t.tl+'</div><div class="chips">'+chips+'</div><div class="axis">'+t.axis+'</div><div class="meme"><b>MEME SLICE / 热梗切片</b>'+t.meme+'</div></div><div class="result-right"><h3 class="sec-title">SOUL PROFILE / 灵魂画像</h3><p class="profile">'+t.profile+'</p><div class="bill"><b>ANNUAL BILL / 账单彩蛋</b><span>'+t.bill+'</span></div><h3 class="sec-title advice-title">THREE NOTES / 给你三句</h3><ol class="advice">'+advice+'</ol></div></div>'+footer('娱乐向消费人格测验 · 不构成消费、理财或投资建议','QBTI · '+t.code)+'</div>'+crops()+'</section>';
+  }
+  var html="";
+  for(var g=0;g<5;g++){html+=questionCard(g)+back("back-q"+(g+1))}
+  types.forEach(function(t,i){html+=resultCard(t,i)+back("back-r-"+t.key)});
+  root.innerHTML=html;
+  if(location.search.indexOf("preview=1")!==-1){
+    document.body.classList.add("preview-mode");
+    ["q1-front","q5-front","r-TL-P-front","r-TR-E-front","r-X-99-front","back-q1"].forEach(function(id,index){
+      var sheet=document.getElementById(id);
+      sheet.classList.add("preview-show");
+      sheet.style.order=index;
+    });
+  }
+  window.addEventListener("load",function(){
+    var fitSheet=function(){
+      var scale=Math.min(1,(document.documentElement.clientWidth-14)/816.4);
+      document.documentElement.style.setProperty("--fit",scale.toFixed(4));
+    };
+    fitSheet();
+    window.addEventListener("resize",fitSheet);
+    var issues=[];
+    document.querySelectorAll(".q-item,.result-right").forEach(function(el){
+      if(el.scrollHeight>el.clientHeight+1||el.scrollWidth>el.clientWidth+1){issues.push(el.closest(".sheet").id+":"+el.className)}
+    });
+    document.documentElement.setAttribute("data-layout",issues.length?issues.join("|"):"ok");
+    document.documentElement.setAttribute("data-page-count",document.querySelectorAll(".sheet").length);
+  });
+})();
+</script>
+</body>
+</html>
