@@ -1130,6 +1130,13 @@ html[data-theme="light"] .btn--key:hover {
   letter-spacing: 0.08em;
   color: var(--muted);
 }
+/* 备案号等元信息 */
+.footer__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+}
 .footer__link {
   display: inline-flex;
   align-items: center;
