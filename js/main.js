@@ -178,32 +178,82 @@ if (prose) {
   layout.appendChild(main);
 
   if (head) main.appendChild(head);
+
+  // 窄屏折叠目录
+  const fold = document.createElement('div');
+  fold.className = 'toc-fold';
+  fold.innerHTML =
+    '<button type="button" class="toc-fold__toggle" aria-expanded="false">' +
+    '<span>章节</span><i class="toc-fold__count"></i></button>' +
+    '<div class="toc-fold__body"><nav class="toc__list"></nav></div>';
+  main.appendChild(fold);
+
   main.appendChild(prose);
   if (foot) main.appendChild(foot);
 
   const list = side.querySelector('.toc__list');
+  const foldList = fold.querySelector('.toc__list');
+  const toggle = fold.querySelector('.toc-fold__toggle');
+  const foldCount = fold.querySelector('.toc-fold__count');
+
   const heads = Array.prototype.slice.call(prose.querySelectorAll('h2'));
 
   let topIndex = 0;
-  const items = heads.map((head, i) => {
+  const items = [];
+  const foldItems = [];
+  heads.forEach((head, i) => {
     if (!head.id) head.id = 'sec-' + (i + 1);
     const label = head.textContent.trim();
     const isSub = /^\d+\.\d+/.test(label);
     if (isSub) head.classList.add('h-sub');
     else topIndex += 1;
 
-    const link = document.createElement('a');
-    link.className = 'toc__item' + (isSub ? ' toc__item--sub' : '');
-    link.href = '#' + head.id;
-    link.innerHTML =
+    const html =
       '<span class="toc__num">' +
       (isSub ? '' : ('0' + topIndex).slice(-2)) +
       '</span><span>' +
       label +
       '</span>';
+
+    const link = document.createElement('a');
+    link.className = 'toc__item' + (isSub ? ' toc__item--sub' : '');
+    link.href = '#' + head.id;
+    link.innerHTML = html;
     list.appendChild(link);
-    return link;
+    items.push(link);
+
+    const foldLink = link.cloneNode(true);
+    foldList.appendChild(foldLink);
+    foldItems.push(foldLink);
   });
+
+  if (!heads.length) {
+    side.style.display = 'none';
+    fold.style.display = 'none';
+  }
+  foldCount.textContent = topIndex ? '共 ' + topIndex + ' 节' : '';
+
+  toggle.addEventListener('click', () => {
+    const open = fold.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  foldList.addEventListener('click', (e) => {
+    if (!e.target.closest('a')) return;
+    fold.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded', 'false');
+  });
+
+  // 阅读时长：按正文字数与代码行数估算
+  const timeEl = head && head.querySelector('.article__time');
+  if (timeEl) {
+    const plain = prose.textContent.replace(/\s+/g, '');
+    let codeLen = 0;
+    prose.querySelectorAll('pre').forEach((pre) => {
+      codeLen += pre.textContent.replace(/\s+/g, '').length;
+    });
+    const minutes = Math.max(1, Math.round((plain.length - codeLen) / 350 + codeLen / 650));
+    timeEl.textContent = '约 ' + minutes + ' 分钟';
+  }
 
   const bar = document.createElement('div');
   bar.className = 'readbar';
@@ -220,6 +270,7 @@ if (prose) {
     if (idx === active) return;
     active = idx;
     items.forEach((item, i) => item.classList.toggle('is-on', i === idx));
+    foldItems.forEach((item, i) => item.classList.toggle('is-on', i === idx));
   };
 
   const updateBar = () => {
@@ -241,4 +292,103 @@ if (prose) {
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll, { passive: true });
   updateBar();
+}
+
+// 代码块：复制按钮 + 横向滚动渐隐
+document.querySelectorAll('.article .prose pre').forEach((pre) => {
+  const box = document.createElement('div');
+  box.className = 'code';
+  pre.parentNode.insertBefore(box, pre);
+  box.appendChild(pre);
+
+  if (!pre.dataset.lang) pre.dataset.lang = '代码';
+
+  const copy = document.createElement('button');
+  copy.type = 'button';
+  copy.className = 'copy';
+  copy.textContent = '复制';
+  box.appendChild(copy);
+
+  copy.addEventListener('click', () => {
+    const text = pre.innerText.replace(/\u00a0/g, ' ');
+    const done = () => {
+      copy.textContent = '已复制';
+      copy.classList.add('is-ok');
+      setTimeout(() => {
+        copy.textContent = '复制';
+        copy.classList.remove('is-ok');
+      }, 1600);
+    };
+    const fallback = () => {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        done();
+      } catch (e) {}
+      document.body.removeChild(ta);
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  });
+
+  const syncFade = () => {
+    const scrollable = pre.scrollWidth - pre.clientWidth > 4;
+    const atEnd = pre.scrollLeft + pre.clientWidth >= pre.scrollWidth - 4;
+    box.classList.toggle('is-scroll', scrollable && !atEnd);
+  };
+  pre.addEventListener('scroll', syncFade, { passive: true });
+  window.addEventListener('resize', syncFade, { passive: true });
+  syncFade();
+});
+
+// 文末：上一篇 / 下一篇（按文章列表顺序解析，不手写标题）
+if (document.querySelector('.article .prose')) {
+  const file = location.pathname.split('/').pop();
+  fetch(new URL('../articles.html', location.href).href)
+    .then((res) => (res.ok ? res.text() : Promise.reject()))
+    .then((html) => {
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const rows = Array.prototype.slice
+        .call(doc.querySelectorAll('.row'))
+        .map((row) => ({
+          href: (row.getAttribute('href') || '').split('/').pop(),
+          title: (row.querySelector('.row__title') || row).textContent.trim(),
+        }));
+
+      const at = rows.findIndex((row) => row.href === file);
+      if (at < 0) return;
+      const prev = rows[at - 1];
+      const next = rows[at + 1];
+      if (!prev && !next) return;
+
+      const pager = document.createElement('nav');
+      pager.className = 'article__pager';
+      pager.setAttribute('aria-label', '上一篇 / 下一篇');
+
+      const make = (row, label, mod) => {
+        const link = document.createElement('a');
+        link.className = 'apager__link' + (mod ? ' apager__link--next' : '');
+        link.href = row.href;
+        link.innerHTML =
+          '<span class="apager__dir">' + label + '</span><span class="apager__title"></span>';
+        link.querySelector('.apager__title').textContent = row.title;
+        return link;
+      };
+
+      if (prev) pager.appendChild(make(prev, '← 上一篇'));
+      if (next) pager.appendChild(make(next, '下一篇 →', true));
+
+      const foot = document.querySelector('.article .article__foot');
+      if (foot) foot.parentNode.insertBefore(pager, foot);
+      else document.querySelector('.article .prose').parentNode.appendChild(pager);
+    })
+    .catch(() => {});
 }
