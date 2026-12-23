@@ -1224,6 +1224,38 @@ html[data-theme="light"] .btn--key:hover {
 .avatar--5 { background-image: url("../assets/laiyila-face-5.png"); }
 .avatar--6 { background-image: url("../assets/laiyila-face-6.png"); }
 
+/* 动作组图 */
+.moods {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px 16px;
+}
+.mood {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+}
+.mood img {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 8px;
+  border-radius: 12px;
+  background: rgba(var(--ink-rgb), 0.05);
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), background 0.25s ease;
+}
+.mood:hover img {
+  transform: translateY(-4px);
+  background: rgba(var(--ink-rgb), 0.09);
+}
+.mood__cap {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
 /* 页脚 */
 .footer {
   border-top: 1px solid var(--line);
@@ -1370,6 +1402,7 @@ html[data-theme="light"] .btn--key:hover {
   .specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .spec { padding: 14px 15px; }
   .spec dd { font-size: 13.8px; }
+  .moods { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 20px; }
   .stat { padding: 16px 15px; }
   .feats { gap: 20px 24px; }
