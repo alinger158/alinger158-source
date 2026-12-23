@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#131316" />
+  <script>try{var t=localStorage.getItem('theme');if(t&&t!=='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <meta name="description" content="2025 杭电春季联赛「学计算导致的」题解" />
+  <title>2025 杭电春季联赛「学计算导致的」题解 · alinger</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230a0a0b'/%3E%3Ctext x='50' y='68' font-size='52' font-family='Helvetica,Arial' fill='%23eceae4' text-anchor='middle'%3Ea%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="../css/style.css?v=20261223" />
+</head>
+<body>
+  <div class="frame" aria-hidden="true"></div>
+  <div class="rail" aria-hidden="true">ALINGERCODE.CN</div>
+
+  <header class="header" id="header">
+    <div class="wrap header__bar">
+      <div class="header__left">
+        <a class="mark" href="../index.html">alinger<i class="mark__dot"></i></a>
+        <nav class="nav">
+          <a class="nav__item" href="../index.html">首页</a>
+          <a class="nav__item" href="../projects.html">项目</a>
+          <a class="nav__item is-active" href="../articles.html">文章</a>
+        </nav>
+      </div>
+      <a class="gh" href="https://github.com/alinger158" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="page article">
+    <div class="wrap">
+      <div class="article__head reveal">
+        <p class="kicker">2026-12-02 <span class="kicker__sep">/</span> 题解</p>
+        <h1 class="article__title">2025 杭电春季联赛「学计算导致的」题解</h1>
+        <p class="article__meta">原文发表于公众号「岭linger」</p>
+      </div>
+
+      <div class="prose">
+            <h2>一、题意简述</h2>
+            <p>共有T组数据，每组数据给定一个 n × m 的字符矩阵，从左上角出发，每次只能向右或向下移动，最终到达右下角。</p>
+            <p>沿途经过的字符会依次组成一个数学表达式，表达式包含数字以及 +、-、* 三种运算符。</p>
+            <p>要求统计所有合法路径中，最终表达式的计算结果能够被 k 整除的路径数量，答案对 10^9 + 7 取模。</p>
+            <p>数据范围：</p>
+            <ul>
+            <li>1 ≤ T ≤ 5</li>
+            <li>2 ≤ n, m ≤ 100</li>
+            <li>2 ≤ k ≤ 20</li>
+            </ul>
+            <h2>二、朴素思路与瓶颈</h2>
+            <p>一开始，我考虑了两种朴素思路：</p>
+            <p>1. DFS 枚举所有路径</p>
+            <p>从左上角开始，每次向右或向下移动，到达终点后计算表达式的值，判断是否能被 k 整除。</p>
+            <p>但一个 n × m 的矩阵共有：</p>
+            <pre><code>C(n + m - 2, n - 1)</code></pre>
+            <p>条合法路径。当 n = m = 100 时：</p>
+            <pre><code>C(198, 99) ≈ 2.27 × 10^58</code></pre>
+            <p>因此，DFS 的时间复杂度为 O(C(n + m - 2, n - 1) * (n + m))，显然会超时。</p>
+            <p>2. 枚举并保存所有状态</p>
+            <p>既然 DFS 会重复搜索，我又考虑能否枚举所有可能的路径状态并保存下来，再统一计算。</p>
+            <p>但不同路径可能形成不同的表达式，直接保存所有状态又会导致内存超限。</p>
+            <p>因此，关键在于：如何合理表示路径状态，将可以合并的状态合并起来，避免重复计算？ 这就引出了状态压缩DP。</p>
+            <h2>三、问题分析</h2>
+            <p>这道题主要有两个难点：</p>
+            <p>难点一：DP 状态设计</p>
+            <p>到达同一个位置的不同路径，可能对应不同的表达式。如何设计状态，既保留后续计算所需的信息，又能合并等价状态？</p>
+            <p>难点二：表达式的动态计算</p>
+            <p>路径上的字符是逐个经过的，需要实时维护表达式的计算状态，同时正确处理数字拼接和乘法优先级。</p>
+            <h2>四、优化思路：状态压缩 DP</h2>
+            <h2>4.1 设计 DP 状态</h2>
+            <p>首先，由于乘法的优先性，我们可以将整个表达式看作若干个乘法项通过加减号连接的形式：</p>
+            <pre><code>X1 + X2 - X3 + ...</code></pre>
+            <p>因此，可以将当前表达式的计算过程拆分为三个部分：</p>
+            <ul>
+            <li>sum：已经结算完成的部分，即之前所有乘法项经过加减运算后的结果。</li>
+            <li>mul：当前乘法项的符号及累计乘积。</li>
+            <li>cur：当前正在拼接的数字。</li>
+            </ul>
+            <p>例如，对于表达式：</p>
+            <pre><code>12+34*5-6</code></pre>
+            <p>当处理到数字 5 时，当前状态为：</p>
+            <ul>
+            <li>sum = 12</li>
+            <li>mul = 34</li>
+            <li>cur = 5</li>
+            </ul>
+            <p>其中，34 还没有加入 sum，因为后面可能继续进行乘法运算。</p>
+            <p>由于最终只需要判断表达式的值能否被 k 整除，因此没有必要保存三个变量的真实数值，只需要保存它们对 k 取模后的结果。</p>
+            <p>于是定义：</p>
+            <pre><code>dp[i][j][sum][mul][cur]</code></pre>
+            <p>表示到达位置 (i, j)，当前三个计算状态分别为 sum、mul、cur 的路径数量。</p>
+            <h2>4.2 状态转移：如何处理字符串？</h2>
+            <p>每次向右或向下移动时，根据新经过的字符更新状态，分为两种情况：</p>
+            <p>情况一：遇到数字</p>
+            <p>将新数字 d 拼接到当前数字后面：</p>
+            <pre><code>cur&#x27; = (cur * 10 + d) % k</code></pre>
+            <p>sum 和 mul 保持不变。</p>
+            <p>情况二：遇到运算符</p>
+            <ul>
+            <li>遇到 +： 结算当前乘法项，并将下一项的符号设为正。</li>
+            </ul>
+            <pre><code>sum&#x27; = (sum + mul * cur) % k
+mul&#x27; = 1 % k</code></pre>
+            <ul>
+            <li>遇到 -： 同样先结算当前乘法项，将下一项的符号设为负。</li>
+            </ul>
+            <pre><code>sum&#x27; = (sum + mul * cur) % k
+mul&#x27; = (k - 1) % k</code></pre>
+            <ul>
+            <li>遇到 *： 不结算当前乘法项，只更新累计乘积。</li>
+            </ul>
+            <pre><code>mul&#x27; = (mul * cur) % k</code></pre>
+            <p>遇到运算符后，统一将 cur 清零，等待拼接下一个数字。</p>
+            <p>另外，如果连续出现两个运算符，则舍弃这条路径。</p>
+            <h2>4.3 状态压缩与 DP 实现</h2>
+            <p>由于 sum、mul、cur 的取值范围都是 0 ~ k-1，我们可以使用 k 进制将三个状态压缩成一个整数 id：</p>
+            <pre><code>id = (sum * k + mul) * k + cur</code></pre>
+            <p>解码时，通过取模和整除即可还原三个变量。这样，原本的五维 DP 就可以压缩为：</p>
+            <pre><code>dp[i][j][id]</code></pre>
+            <p>其中 id 的范围为 0 ~ k^3-1，空间复杂度为 O(n * m * k^3)。</p>
+            <p>代码中的 id() 和 cau() 分别负责状态编码与解码：</p>
+            <pre><code>int id(int sum, int mul, int cur){
+return (sum * k + mul) * k + cur;
+}
+
+void cau(int x, int&amp; sum, int&amp; mul, int&amp; cur){
+cur = x % k;
+x /= k;
+mul = x % k;
+sum = x / k;
+}</code></pre>
+            <p>DP 过程：</p>
+            <ul>
+            <li>初始化： 起点处的字符是第一个数字，初始状态为 sum = 0、mul = 1 % k、cur = s[1][1] % k。</li>
+            <li>状态转移： 从当前位置向右或向下移动，根据新字符调用 get() 更新状态，并累加方案数。</li>
+            <li>统计答案： 到达终点后，当前乘法项还没有结算，因此需要计算 (sum + mul * cur) % k，将结果为 0 的状态对应的方案数累加起来。</li>
+            </ul>
+            <p>这里需要注意，状态编码最好使用 k 进制：因为三个变量的取值范围恰好都是 0 ~ k-1，使用更小的进制会产生编码冲突，使用更大的进制则会引入无效状态，增加空间开销。如这里使用25进制就导致了内存超限</p>
+            <figure class="prose__figure"><img src="../assets/articles/hdu-2025-spring/img1.png" alt="" loading="lazy" /></figure>
+            <h2>五、代码实现</h2>
+            <pre><code>#include&lt;bits/stdc++.h&gt;
+using namespace std;
+typedef long long ll;
+const int mod = 1e9+7;
+int n, m, k;
+string s[105];
+
+//定义int f[105][105][25][25][25];
+//五个维度分别表示，x,y,当前累加和，当前乘法的因子，正在拼接的数字，f则表示在以上状态下有多少种
+//为了方便循环，把后三个维度定义一个状态函数作为id，把这个压缩成k进制数
+int id(int sum, int mul, int cur){
+return (sum * k + mul) * k + cur;
+}
+int f[105][105][8005];
+
+//id对应的解析函数
+void cau(int x, int&amp; sum, int&amp; mul, int&amp; cur){
+cur = x % k;
+x /= k;
+mul = x % k;
+sum = x / k;
+}
+
+//取得新状态的函数
+int get(int x, int y, int nx, int ny, int sum, int mul, int cur){
+char c = s[nx][ny];
+if (c &gt;= &#x27;0&#x27; &amp;&amp; c &lt;= &#x27;9&#x27;) {
+int nc = (cur * 10 + (c - &#x27;0&#x27;)) % k;//当前位是数字，只需要将目前正在计算的数字cur*10加上后%k即可
+return id(sum, mul, nc);
+} else {
+if (s[x][y] &lt; &#x27;0&#x27; || s[x][y] &gt; &#x27;9&#x27;) return -1;//连续运算符非法
+int ns, nm;
+if (c == &#x27;+&#x27;) {
+ns = (sum + mul * cur) % k;//当前位是‘+’，把当前的cur处理后加入sum，当前的cur设为0，mul还原为1,
+nm = 1 % k;
+} else if (c == &#x27;-&#x27;) {
+ns = (sum + mul * cur) % k;//当前位是‘-’，把当前的cur处理后加入sum，当前的cur设为0，mul变为-1，%k，相当于k-1,
+nm = (k - 1) % k;
+} else {
+ns = sum;
+nm = (mul * cur) % k;//当前位是‘*’，当前cur先不加入sum，更新mul，等到下一次碰到‘+’或‘-’时才会加入sum
+}
+return id(ns, nm, 0);
+}
+}
+
+void solve(){
+memset(f, 0, sizeof(f));
+cin &gt;&gt; n &gt;&gt; m &gt;&gt; k;
+for (int i = 1; i &lt;= n; i++) {
+cin &gt;&gt; s[i];
+s[i] = &quot; &quot; + s[i];
+}
+
+//起点
+int st1 = s[1][1] - &#x27;0&#x27;;
+f[1][1][id(0, 1 % k, st1 % k)] = 1;
+
+// 状态总数就是 k * k * k
+int len = k * k * k;
+
+//以下正常dp即可
+for (int i = 1; i &lt;= n; i++) {
+for (int j = 1; j &lt;= m; j++) {
+for (int st = 0; st &lt; len; st++) {
+int val = f[i][j][st];
+if (!val) continue;
+int sum, mul, cur;
+cau(st, sum, mul, cur);
+
+// 向右走
+if (j &lt; m) {
+int nst = get(i, j, i, j + 1, sum, mul, cur);
+if (nst != -1) {
+f[i][j+1][nst] = (f[i][j+1][nst] + val) % mod;
+}
+}
+
+// 向下走
+if (i &lt; n) {
+int nst = get(i, j, i + 1, j, sum, mul, cur);
+if (nst != -1) {
+f[i+1][j][nst] = (f[i+1][j][nst] + val) % mod;
+}
+}
+}
+}
+}
+
+// 终点结算
+int ans = 0;
+for (int st = 0; st &lt; len; st++) {//遍历所有状态，找到%k==0的状态并加上
+int val = f[n][m][st];
+if (!val) continue;
+int sum, mul, cur;
+cau(st, sum, mul, cur);
+if ((sum + mul * cur) % k == 0) {
+ans = (ans + val) % mod;
+}
+}
+cout &lt;&lt; ans &lt;&lt; &quot;\n&quot;;
+}
+
+signed main(){
+ios::sync_with_stdio(0);
+cin.tie(0);
+cout.tie(0);
+int T;
+cin &gt;&gt; T;
+while (T--) solve();
+return 0;
+}</code></pre>
+            <h2>六、复杂度分析</h2>
+            <p>设每个位置最多有 k^3 种状态，每种状态最多向右、向下转移一次。</p>
+            <p>因此：</p>
+            <ul>
+            <li>时间复杂度：O(n * m * k^3)</li>
+            <li>空间复杂度：O(n * m * k^3)</li>
+            </ul>
+            <p>需要注意，状态压缩并没有减少状态总数，只是将三个维度合并为一个整数，方便存储和处理。</p>
+            <h2>七、一些可能的优化方向</h2>
+            <p>这道题的时间和空间开销都比较明显，而且杭电的题目有时卡常比较严格，因此还有一些值得考虑的优化方向。</p>
+            <h2>7.1 滚动数组优化空间</h2>
+            <p>目前的 DP 使用：</p>
+            <pre><code>int f[105][105][8005];</code></pre>
+            <p>但我们可以发现，每个位置只会从左边和上边转移过来。</p>
+            <p>因此，处理完一行之后，后续只需要保留当前行和下一行的数据。</p>
+            <p>可以将空间从：</p>
+            <pre><code>O(n * m * k^3)</code></pre>
+            <p>优化为：</p>
+            <pre><code>O(m * k^3)</code></pre>
+            <p>具体实现时，维护两行 DP 数组即可。处理完当前行后交换两行，并清空下一行的数组。</p>
+            <p>实测发现内存的占用大大减少</p>
+            <figure class="prose__figure"><img src="../assets/articles/hdu-2025-spring/img2.png" alt="" loading="lazy" /></figure>
+      </div>
+
+      <div class="article__foot">
+        <a class="btn" href="https://mp.weixin.qq.com/s/XOe54ZHiAAcraxHs4ZIsfw" target="_blank" rel="noopener">阅读公众号原文</a>
+        <a class="btn" href="../articles.html">全部文章</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__bar">
+      <span class="footer__copy">© <span id="year"></span> alinger</span>
+      <a class="footer__link" href="https://github.com/alinger158" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </footer>
+
+  <script src="../js/main.js?v=20261223"></script>
+</body>
+</html>
