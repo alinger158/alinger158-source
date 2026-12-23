@@ -163,6 +163,8 @@ body {
 .mark {
   display: inline-flex;
   align-items: center;
+  flex: none;
+  white-space: nowrap;
   gap: 8px;
   color: var(--ink);
   text-decoration: none;
@@ -181,6 +183,8 @@ body {
 .gh {
   display: inline-flex;
   align-items: center;
+  flex: none;
+  white-space: nowrap;
   gap: 9px;
   height: 38px;
   padding: 0 12px;
@@ -202,6 +206,8 @@ body {
 .nav__item {
   display: inline-flex;
   align-items: center;
+  flex: none;
+  white-space: nowrap;
   color: rgba(var(--ink-rgb), 0.66);
   text-decoration: none;
   font-size: 15px;
@@ -943,13 +949,13 @@ html[data-theme="light"] .btn--key:hover {
 @media (max-width: 760px) {
   .frame { display: none; }
   .wrap { padding: 0 22px; }
-  .header__bar { height: 66px; }
-  .header__left { gap: 6px; }
-  .header__right { gap: 2px; }
-  .nav { gap: 0; }
-  .nav__item { font-size: 14px; padding: 8px 6px; }
-  .themes { gap: 0; }
-  .themes__btn { padding: 8px 4px; }
+  .header__bar { height: 64px; }
+  .header__left { gap: 10px; flex: none; }
+  .header__right { gap: 2px; flex: none; }
+  .nav { gap: 0; flex: none; }
+  .nav__item { font-size: 14px; padding: 8px 8px; }
+  .themes { gap: 0; flex: none; }
+  .themes__btn { padding: 8px 5px; }
   .themes__btn span { display: none; }
   .gh { gap: 7px; padding: 0 8px; margin-right: -8px; font-size: 13px; }
   .kicker { font-size: 12.5px; margin-bottom: 22px; }
@@ -1031,6 +1037,24 @@ html[data-theme="light"] .btn--key:hover {
   .stat { padding: 16px 15px; }
   .feats { gap: 20px 24px; }
   .pager { flex-direction: column; gap: 14px; }
+}
+
+@media (max-width: 480px) {
+  .header .wrap { padding: 0 14px; }
+  .mark { font-size: 15px; }
+  .header__left { gap: 8px; }
+  .nav__item { font-size: 13.5px; padding: 8px 6px; }
+  .themes__btn { padding: 8px 3px; }
+  .themes__sw { width: 10px; height: 10px; }
+  .gh { gap: 6px; padding: 0 6px; margin-right: -6px; font-size: 12.5px; }
+  .gh svg { width: 17px; height: 17px; }
+}
+
+@media (max-width: 360px) {
+  .header .wrap { padding: 0 10px; }
+  .nav__item { font-size: 13px; padding: 8px 5px; }
+  .gh { font-size: 12px; gap: 5px; }
+  .themes__sw { width: 9px; height: 9px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
