@@ -98,24 +98,29 @@ body {
   display: block;
 }
 
-.nav { display: flex; gap: 36px; }
+.nav { display: flex; gap: 34px; }
 
 .nav__item {
   display: inline-flex;
   align-items: baseline;
   gap: 8px;
-  color: var(--muted);
+  color: rgba(236, 234, 228, 0.62);
   text-decoration: none;
-  font-size: 13.5px;
-  transition: color 0.2s ease;
+  font-size: 14.5px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
 }
 .nav__num {
   font-family: var(--mono);
   font-size: 9.5px;
   letter-spacing: 0.1em;
-  color: rgba(236, 234, 228, 0.32);
+  color: rgba(236, 234, 228, 0.35);
+  transition: color 0.2s ease;
 }
-.nav__item:hover { color: var(--ink); }
+.nav__item:hover { color: var(--ink); border-bottom-color: var(--line); }
+.nav__item.is-active { color: var(--ink); border-bottom-color: var(--ink); }
+.nav__item.is-active .nav__num { color: var(--accent); }
 
 /* 首屏 */
 .hero { padding: 12vh 0 15vh; }
@@ -187,6 +192,32 @@ body {
   background: var(--accent);
   margin-right: 8px;
   vertical-align: 1px;
+}
+
+/* 子页面 */
+.page { padding: 11vh 0 clamp(96px, 15vh, 160px); }
+
+.page__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 34px;
+  border-bottom: 1px solid var(--line);
+}
+.page .kicker { margin-bottom: 20px; }
+.page__title {
+  font-size: clamp(46px, 7.6vw, 96px);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+.page__note {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  padding-bottom: 12px;
 }
 
 /* 区块 */
@@ -342,6 +373,14 @@ body {
   .header__bar { height: 66px; }
   .nav { gap: 22px; }
   .hero { padding: 9vh 0 12vh; }
+  .page { padding: 8vh 0 90px; }
+  .page__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding-bottom: 22px;
+  }
+  .page__note { padding-bottom: 0; }
   .kicker { margin-bottom: 26px; letter-spacing: 0.14em; }
   .row {
     grid-template-columns: 30px minmax(0, 1fr) auto;
