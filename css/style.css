@@ -1327,13 +1327,13 @@ html[data-theme="light"] .btn--key:hover {
   .card__pet { right: 26px; }
   .card__pet .pet { width: 160px; height: 160px; }
   .hero__inner {
-    grid-template-columns: 1fr;
-    gap: 26px;
-    justify-items: start;
+    grid-template-columns: minmax(0, 1fr) 128px;
+    gap: 18px;
+    align-items: center;
   }
-  .hero__pet { order: -1; justify-content: flex-start; }
-  .hero__pet img { height: 148px; }
-  .hero__pet-glow { width: 180px; height: 180px; }
+  .hero__pet { justify-content: flex-end; }
+  .hero__pet img { height: 132px; }
+  .hero__pet-glow { width: 132px; height: 132px; }
 }
 
 @media (max-width: 760px) {
@@ -1385,6 +1385,9 @@ html[data-theme="light"] .btn--key:hover {
   .themes__sw { width: 10px; height: 10px; }
   .gh { gap: 6px; padding: 0 6px; margin-right: -6px; font-size: 12.5px; }
   .gh svg { width: 17px; height: 17px; }
+  .hero__inner { grid-template-columns: minmax(0, 1fr) 96px; gap: 12px; }
+  .hero__pet img { height: 104px; }
+  .hero__pet-glow { width: 104px; height: 104px; }
 }
 
 @media (max-width: 360px) {
