@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0a0a0b" />
-  <meta name="description" content="alinger 的项目列表。" />
+  <meta name="description" content="alinger 的项目：莱伊拉桌宠、财富盲盒、茶叶病虫害检测、研途与 QBTI。" />
   <title>项目 · alinger</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230a0a0b'/%3E%3Ctext x='50' y='68' font-size='52' font-family='Helvetica,Arial' fill='%23eceae4' text-anchor='middle'%3Ea%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="css/style.css" />
@@ -37,90 +37,101 @@
           <p class="kicker">索引 <span class="kicker__sep">/</span> 01</p>
           <h1 class="page__title">项目</h1>
         </div>
-        <span class="page__note">04 项</span>
+        <span class="page__note">05 项</span>
       </div>
 
-      <div class="workspace reveal">
-        <aside class="side" aria-label="项目列表">
-          <a class="side__item is-active" href="#wealth-blind-box" data-target="wealth-blind-box">
-            <span class="side__idx">01</span><span class="side__name">财富盲盒</span>
-          </a>
-          <a class="side__item" href="#tea-pest-detection" data-target="tea-pest-detection">
-            <span class="side__idx">02</span><span class="side__name">茶叶病虫害检测</span>
-          </a>
-          <a class="side__item" href="#yantu" data-target="yantu">
-            <span class="side__idx">03</span><span class="side__name">研途</span>
-          </a>
-          <a class="side__item" href="#lipu-chat" data-target="lipu-chat">
-            <span class="side__idx">04</span><span class="side__name">离谱聊天室</span>
-          </a>
-        </aside>
+      <div class="cards reveal">
+        <a class="card card--feature" href="projects/laiyila.html">
+          <span class="card__top">
+            <span>01 · 桌面应用</span>
+            <span class="card__flag">首推</span>
+          </span>
+          <span class="card__main">
+            <span class="card__title">莱伊拉桌宠</span>
+            <span class="card__desc">
+              一个住在桌面上的莱伊拉。透明无边框，可以拖着走；点一下她会比心，道具箱里有热牛奶、星图和抱枕，犯困了会自己睡着。
+            </span>
+          </span>
+          <span class="card__foot">
+            <span>Electron 44 · 零运行时依赖</span>
+            <span class="card__arrow" aria-hidden="true">↗</span>
+          </span>
+          <span class="card__pet" aria-hidden="true">
+            <span class="pet">
+              <span class="pet__glow"></span>
+              <span class="pet__layer pet__layer--idle"></span>
+              <span class="pet__layer pet__layer--heart"></span>
+            </span>
+          </span>
+        </a>
 
-        <section class="detail">
-          <article class="pane is-active" id="wealth-blind-box">
-            <h2 class="pane__title">财富盲盒</h2>
-            <p class="pane__lead">
-              一场单场、单人参赛的模拟投资比赛。按真实历史行情分回合交易，回合结束强制平仓结算，资金结转，最后按累计收益排名。
-            </p>
-            <p class="pane__body">
-              选手用虚拟资金在真实走势里下单，配套盲盒机制与全员共用的实时排行榜；管理员后台可配置赛制、控制比赛进程、发布新闻并导出成绩。前端 Vue 3 + Element Plus + ECharts，后端 FastAPI + WebSocket，数据落在 SQLite。
-            </p>
-            <dl class="meta pane__meta">
-              <div class="meta__row"><dt>类型</dt><dd>Web 应用 · 回合制</dd></div>
-              <div class="meta__row"><dt>技术</dt><dd>Vue 3 · FastAPI · SQLite</dd></div>
-              <div class="meta__row"><dt>年份</dt><dd>2026</dd></div>
-            </dl>
-            <a class="pane__link" href="https://github.com/alinger158/wealth-blind-box" target="_blank" rel="noopener">查看仓库 ↗</a>
-          </article>
+        <a class="card" href="projects/wealth-blind-box.html">
+          <span class="card__top">
+            <span>02 · Web 应用</span>
+            <span>回合制</span>
+          </span>
+          <span class="card__main">
+            <span class="card__title">财富盲盒</span>
+            <span class="card__desc">
+              单场单人的模拟投资比赛：按真实历史行情分回合下单，回合结束强制平仓结算，最后按累计收益排名。
+            </span>
+          </span>
+          <span class="card__foot">
+            <span>Vue 3 · FastAPI · SQLite</span>
+            <span class="card__arrow" aria-hidden="true">↗</span>
+          </span>
+        </a>
 
-          <article class="pane" id="tea-pest-detection">
-            <h2 class="pane__title">茶叶病虫害检测</h2>
-            <p class="pane__lead">
-              基于 YOLOv8n 的茶树病虫害目标检测：输入一张茶叶照片，框出病 / 虫危害区域，并给出类别与置信度。
-            </p>
-            <p class="pane__body">
-              验证集上精确率 0.985、召回率 0.964、mAP50 0.975，单张推理约 1.9 ms（GPU）。目前已在电脑端跑通环境配置、训练、推理到导出部署格式的完整链路，下一步是落到硬件设备上，用于茶园现场识别。
-            </p>
-            <dl class="meta pane__meta">
-              <div class="meta__row"><dt>类型</dt><dd>视觉识别 · 目标检测</dd></div>
-              <div class="meta__row"><dt>技术</dt><dd>YOLOv8n · Python</dd></div>
-              <div class="meta__row"><dt>年份</dt><dd>2026</dd></div>
-            </dl>
-            <a class="pane__link" href="https://github.com/alinger158/tea-pest-detection" target="_blank" rel="noopener">查看仓库 ↗</a>
-          </article>
+        <a class="card" href="projects/tea-pest-detection.html">
+          <span class="card__top">
+            <span>03 · 视觉识别</span>
+            <span>目标检测</span>
+          </span>
+          <span class="card__main">
+            <span class="card__title">茶叶病虫害检测</span>
+            <span class="card__desc">
+              输入一张茶叶照片，框出病 / 虫危害区域并给出类别与置信度。验证集 mAP50 0.975。
+            </span>
+          </span>
+          <span class="card__foot">
+            <span>YOLOv8n · 单张 1.9 ms</span>
+            <span class="card__arrow" aria-hidden="true">↗</span>
+          </span>
+        </a>
 
-          <article class="pane" id="yantu">
-            <h2 class="pane__title">研途</h2>
-            <p class="pane__lead">
-              面向计算机本科生与低年级研究生的科研入门 Agent，先解决「环境跑不起来」这件最磨人的事。
-            </p>
-            <p class="pane__body">
-              它先检测本机 Python、conda、git、CUDA 与 PyTorch 的真实状态，再按「阻塞 / 注意 / 建议」分级诊断，给出这个平台上能直接跑的处理步骤；装软件这类高风险操作必须显式确认才执行。另一个模块评估论文复现的可行性：从我有什么、论文要什么，到差在哪里。
-            </p>
-            <dl class="meta pane__meta">
-              <div class="meta__row"><dt>类型</dt><dd>Agent · 开发者工具</dd></div>
-              <div class="meta__row"><dt>技术</dt><dd>openJiuwen agent-core · Python</dd></div>
-              <div class="meta__row"><dt>年份</dt><dd>2026</dd></div>
-            </dl>
-            <a class="pane__link" href="https://github.com/alinger158/yantu" target="_blank" rel="noopener">查看仓库 ↗</a>
-          </article>
+        <a class="card" href="projects/yantu.html">
+          <span class="card__top">
+            <span>04 · Agent</span>
+            <span>开发者工具</span>
+          </span>
+          <span class="card__main">
+            <span class="card__title">研途</span>
+            <span class="card__desc">
+              面向计算机本科生的科研入门 Agent：先解决「环境跑不起来」，再评估一篇论文能不能复现。
+            </span>
+          </span>
+          <span class="card__foot">
+            <span>openJiuwen agent-core</span>
+            <span class="card__arrow" aria-hidden="true">↗</span>
+          </span>
+        </a>
 
-          <article class="pane" id="lipu-chat">
-            <h2 class="pane__title">离谱聊天室</h2>
-            <p class="pane__lead">
-              一个「换个人格再开口」的实时聊天室：你说人话，AI 用当前人设把它改写得离谱；同时每人还有一个不想被别人发现的秘密任务。
-            </p>
-            <p class="pane__body">
-              前端 React + Vite，后端 NestJS + Fastify，Socket.IO 负责实时消息；MySQL 存业务数据，Redis 承担在线状态、房间序号、幂等与排行榜。大模型走任意 OpenAI 兼容接口，未配置 Key 时自动进入本地 Mock 模式，Docker Compose 一键启动。
-            </p>
-            <dl class="meta pane__meta">
-              <div class="meta__row"><dt>类型</dt><dd>实时应用 · 对话</dd></div>
-              <div class="meta__row"><dt>技术</dt><dd>React · NestJS · Socket.IO</dd></div>
-              <div class="meta__row"><dt>年份</dt><dd>2026</dd></div>
-            </dl>
-            <a class="pane__link" href="https://github.com/alinger158/lipu-chat" target="_blank" rel="noopener">查看仓库 ↗</a>
-          </article>
-        </section>
+        <a class="card" href="projects/qbti.html">
+          <span class="card__top">
+            <span>05 · 小测试</span>
+            <span class="card__flag">在线可测</span>
+          </span>
+          <span class="card__main">
+            <span class="card__title">QBTI · 消费人格鉴定所</span>
+            <span class="card__desc">
+              15 道题的消费人格测试。答完给你一张像小票一样的结果单，写上你是谁、钱花在哪。
+            </span>
+          </span>
+          <span class="card__foot">
+            <span>单文件 · 打开就测</span>
+            <span class="card__arrow" aria-hidden="true">↗</span>
+          </span>
+        </a>
       </div>
     </div>
   </main>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0a0b" />
+  <meta name="description" content="莱伊拉桌宠：透明无边框、可拖拽的桌面宠物，点一下会比你比心。" />
+  <title>莱伊拉桌宠 · alinger</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230a0a0b'/%3E%3Ctext x='50' y='68' font-size='52' font-family='Helvetica,Arial' fill='%23eceae4' text-anchor='middle'%3Ea%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <div class="frame" aria-hidden="true"></div>
+  <div class="rail" aria-hidden="true">ALINGERCODE.CN</div>
+
+  <header class="header" id="header">
+    <div class="wrap header__bar">
+      <div class="header__left">
+        <a class="mark" href="../index.html">alinger<i class="mark__dot"></i></a>
+        <nav class="nav">
+          <a class="nav__item" href="../index.html">首页</a>
+          <a class="nav__item is-active" href="../projects.html">项目</a>
+          <a class="nav__item" href="../articles.html">文章</a>
+        </nav>
+      </div>
+      <a class="gh" href="https://github.com/alinger158" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="page project" style="--pjc: #9d8cff; --pjr: 157, 140, 255">
+    <div class="wrap">
+      <section class="project__hero reveal">
+        <div class="project__grid">
+          <div>
+            <p class="project__eyebrow">01 / 桌面应用 · 首推</p>
+            <h1 class="project__title">莱伊拉桌宠</h1>
+            <p class="project__lead">
+              她住在桌面上。透明无边框，随手拖着走，点一下会跟你比心；你忙的时候她就在旁边发呆、打哈欠，困到不行会自己睡过去。
+            </p>
+            <div class="actions">
+              <a class="btn btn--key" href="https://github.com/alinger158/laiyila" target="_blank" rel="noopener">
+                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+                <span>GitHub 仓库</span>
+              </a>
+            </div>
+            <p class="hint">鼠标移到她身上，她会跟你比心</p>
+          </div>
+          <div class="project__aside">
+            <span class="pet pet--lg" aria-hidden="true">
+              <span class="pet__glow"></span>
+              <span class="pet__layer pet__layer--idle"></span>
+              <span class="pet__layer pet__layer--heart"></span>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <div class="project__body">
+        <div class="block">
+          <h2 class="label">它是什么</h2>
+          <div class="block__body">
+            <p>
+              这是我最想做成的一个东西：没有主窗口、没有边框，就只有她站在桌面上。写代码的时候她在旁边发呆、张望，久了会打哈欠、伸懒腰，再久一点直接睡着；你要是碰她一下，还会被吵醒。
+            </p>
+            <p>
+              你也可以主动找她：点一下会比心，道具箱里递一杯热牛奶、摊开星图或者塞个抱枕；想说话就聊两句，聊过的内容会留下，慢慢养出一点默契。偶尔还会放一个占满屏幕的星空。
+            </p>
+          </div>
+        </div>
+
+        <div class="block">
+          <h2 class="label">做成什么样</h2>
+          <div class="block__body">
+            <div class="feats">
+              <div class="feat">
+                <h3 class="feat__name">透明无边框</h3>
+                <p class="feat__desc">窗口只剩角色本身，不带任何边框和控制条，不挡桌面上的东西。</p>
+              </div>
+              <div class="feat">
+                <h3 class="feat__name">拖着走</h3>
+                <p class="feat__desc">按住就能换位置，塞到屏幕角落也不碍事。</p>
+              </div>
+              <div class="feat">
+                <h3 class="feat__name">点击比心</h3>
+                <p class="feat__desc">点她一下，会回一个比心的动作。</p>
+              </div>
+              <div class="feat">
+                <h3 class="feat__name">道具箱</h3>
+                <p class="feat__desc">热牛奶、星图、抱枕，递过去会有对应的反应。</p>
+              </div>
+              <div class="feat">
+                <h3 class="feat__name">聊天与记忆</h3>
+                <p class="feat__desc">能聊两句，说过的事会记下来，时间长了更像她。</p>
+              </div>
+              <div class="feat">
+                <h3 class="feat__name">星空大招</h3>
+                <p class="feat__desc">想看星星的时候，让整块屏幕铺满星空。</p>
+              </div>
+              <div class="feat">
+                <h3 class="feat__name">逐帧精灵图</h3>
+                <p class="feat__desc">待机、张望、哈欠、伸懒腰、犯困、喝水、睡觉、被吵醒、挣扎、比心、看星、学星图，全部手绘逐帧。</p>
+              </div>
+              <div class="feat">
+                <h3 class="feat__name">两个平台</h3>
+                <p class="feat__desc">Windows 与 macOS 都能跑，不用额外装运行时。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="block">
+          <h2 class="label">技术</h2>
+          <div class="block__body">
+            <dl class="specs">
+              <div class="spec"><dt>运行时</dt><dd>Electron 44</dd></div>
+              <div class="spec"><dt>界面</dt><dd>原生 HTML / CSS / JS</dd></div>
+              <div class="spec"><dt>依赖</dt><dd>零运行时依赖</dd></div>
+              <div class="spec"><dt>平台</dt><dd>Windows · macOS</dd></div>
+            </dl>
+            <p class="hint">
+              本页的两段动画直接取自项目里的精灵图，没有另外做 GIF。
+            </p>
+          </div>
+        </div>
+
+        <div class="pager">
+          <a href="../projects.html"><span class="pager__dir">目录</span><span>全部项目</span></a>
+          <a href="wealth-blind-box.html"><span class="pager__dir">下一项</span><span>财富盲盒</span></a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__bar">
+      <span class="footer__copy">© <span id="year"></span> alinger</span>
+      <a class="footer__link" href="https://github.com/alinger158" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

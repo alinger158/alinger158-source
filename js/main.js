@@ -29,30 +29,3 @@ const onScroll = () => {
 };
 window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
-
-// 项目页：左侧列表切换右侧详情
-const sideItems = document.querySelectorAll('.side__item');
-const panes = document.querySelectorAll('.pane');
-
-if (sideItems.length && panes.length) {
-  const activate = (id) => {
-    sideItems.forEach((item) => {
-      item.classList.toggle('is-active', item.dataset.target === id);
-    });
-    panes.forEach((pane) => {
-      pane.classList.toggle('is-active', pane.id === id);
-    });
-  };
-
-  sideItems.forEach((item) => {
-    item.addEventListener('click', (event) => {
-      event.preventDefault();
-      const id = item.dataset.target;
-      activate(id);
-      history.replaceState(null, '', `#${id}`);
-    });
-  });
-
-  const fromHash = location.hash.slice(1);
-  if (fromHash && document.getElementById(fromHash)) activate(fromHash);
-}

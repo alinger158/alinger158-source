@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0a0b" />
+  <meta name="description" content="研途：面向计算机本科生的科研入门 Agent，先解决环境跑不起来。" />
+  <title>研途 · alinger</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230a0a0b'/%3E%3Ctext x='50' y='68' font-size='52' font-family='Helvetica,Arial' fill='%23eceae4' text-anchor='middle'%3Ea%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <div class="frame" aria-hidden="true"></div>
+  <div class="rail" aria-hidden="true">ALINGERCODE.CN</div>
+
+  <header class="header" id="header">
+    <div class="wrap header__bar">
+      <div class="header__left">
+        <a class="mark" href="../index.html">alinger<i class="mark__dot"></i></a>
+        <nav class="nav">
+          <a class="nav__item" href="../index.html">首页</a>
+          <a class="nav__item is-active" href="../projects.html">项目</a>
+          <a class="nav__item" href="../articles.html">文章</a>
+        </nav>
+      </div>
+      <a class="gh" href="https://github.com/alinger158" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="page project" style="--pjc: #6f96d6; --pjr: 111, 150, 214">
+    <div class="wrap">
+      <section class="project__hero reveal">
+        <p class="project__eyebrow">04 / Agent · 开发者工具</p>
+        <h1 class="project__title">研途</h1>
+        <p class="project__lead">
+          面向计算机本科生与低年级研究生的科研入门 Agent。它先解决「环境跑不起来」这件最磨人的事，再帮你判断一篇论文值不值得复现。
+        </p>
+        <div class="actions">
+          <a class="btn btn--key" href="https://github.com/alinger158/yantu" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span>GitHub 仓库</span>
+          </a>
+        </div>
+      </section>
+
+      <div class="project__body">
+        <div class="block">
+          <h2 class="label">它是什么</h2>
+          <div class="block__body">
+            <p>
+              刚开始做科研的人，花在环境上的时间往往比花在实验上的多：版本不对、CUDA 不匹配、装完还报错。研途先检测本机 Python、conda、git、CUDA 与 PyTorch 的真实状态，再按「阻塞 / 注意 / 建议」分级诊断，给出这个平台上能直接跑的处理步骤。
+            </p>
+            <p>
+              装软件这类高风险操作不会自己动手，必须显式确认才执行。另一个模块评估论文复现的可行性：从我手上有什么、论文要求什么，到差在哪里，一条条列清楚。
+            </p>
+          </div>
+        </div>
+
+        <div class="block">
+          <h2 class="label">怎么用</h2>
+          <div class="block__body">
+            <div class="feats">
+              <div class="feat">
+                <h3 class="feat__name">环境检测</h3>
+                <p class="feat__desc">先看清楚：Python、conda、git、CUDA、PyTorch 现在到底是什么版本。</p>
+              </div>
+              <div class="feat">
+                <h3 class="feat__name">分级诊断</h3>
+                <p class="feat__desc">分成阻塞、注意、建议三档，先解决跑不起来的，再谈优化。</p>
+              </div>
+              <div class="feat">
+                <h3 class="feat__name">按平台给步骤</h3>
+                <p class="feat__desc">同样是装 CUDA，Windows 和 Linux 的步骤不一样，不乱给。</p>
+              </div>
+              <div class="feat">
+                <h3 class="feat__name">执行前确认</h3>
+                <p class="feat__desc">涉及安装、改配置的动作，一律先问过再执行。</p>
+              </div>
+              <div class="feat">
+                <h3 class="feat__name">复现评估</h3>
+                <p class="feat__desc">把论文的要求和你的机器逐项对上，说清楚差在哪。</p>
+              </div>
+              <div class="feat">
+                <h3 class="feat__name">面向新手</h3>
+                <p class="feat__desc">写给第一次进实验室的人，不是写给已经什么都会的人。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="block">
+          <h2 class="label">技术</h2>
+          <div class="block__body">
+            <dl class="specs">
+              <div class="spec"><dt>类型</dt><dd>Agent · 开发者工具</dd></div>
+              <div class="spec"><dt>基座</dt><dd>openJiuwen agent-core</dd></div>
+              <div class="spec"><dt>语言</dt><dd>Python</dd></div>
+              <div class="spec"><dt>对象</dt><dd>本科生 · 低年级研究生</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="pager">
+          <a href="tea-pest-detection.html"><span class="pager__dir">上一项</span><span>茶叶病虫害检测</span></a>
+          <a href="qbti.html"><span class="pager__dir">下一项</span><span>QBTI</span></a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__bar">
+      <span class="footer__copy">© <span id="year"></span> alinger</span>
+      <a class="footer__link" href="https://github.com/alinger158" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

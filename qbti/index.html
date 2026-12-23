@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>QBTI · 消费人格鉴定所</title>
+<style>
+  :root{
+    --paper:#f2eee2;
+    --paper-2:#e6e0cf;
+    --ink:#14130f;
+    --red:#d63a0e;
+    --green:#0b6b4a;
+    --bg:#08080a;
+    --mono:"Cascadia Mono","JetBrains Mono",ui-monospace,"SFMono-Regular",Consolas,"PingFang SC","Microsoft YaHei",monospace;
+    --display:Impact,Haettenschweiler,"Franklin Gothic Heavy","PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    font-family:var(--mono);
+    color:var(--ink);
+    padding:40px 0 70px;
+    background:
+      radial-gradient(900px 540px at 10% -10%, rgba(16,84,58,.34), transparent 62%),
+      radial-gradient(820px 520px at 100% 2%, rgba(150,38,10,.28), transparent 58%),
+      radial-gradient(700px 700px at 50% 125%, rgba(255,255,255,.05), transparent 60%),
+      var(--bg);
+    background-attachment:fixed;
+    overflow-x:hidden;
+  }
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:9;opacity:.055;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .stage{width:100%;max-width:720px;margin:auto 0;padding:0 14px;position:relative;z-index:2}
+  .ticket{position:relative;filter:drop-shadow(0 34px 60px rgba(0,0,0,.62))}
+  .edge{height:12px;background-size:24px 12px;background-repeat:repeat-x}
+  .edge.top{background-image:conic-gradient(from -45deg at 50% 100%, var(--paper) 90deg, transparent 0)}
+  .edge.bottom{background-image:conic-gradient(from 135deg at 50% 0, var(--paper) 90deg, transparent 0)}
+  .ticket-body{
+    background:var(--paper);
+    background-image:repeating-linear-gradient(0deg, rgba(20,19,15,.022) 0 1px, transparent 1px 5px);
+    padding:46px 26px 40px;
+    position:relative;
+    overflow:hidden;
+  }
+  @media (max-width:520px){
+    .ticket-body{padding:40px 18px 34px}
+    body{padding:22px 0 48px}
+  }
+
+  /* ---------- shared bits ---------- */
+  .eyebrow{
+    display:flex;justify-content:space-between;gap:12px;
+    font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:rgba(20,19,15,.55);padding-bottom:10px;border-bottom:1px dashed rgba(20,19,15,.3);
+  }
+  .stamp{
+    position:absolute;top:11px;right:14px;z-index:3;
+    font-size:10px;font-weight:800;letter-spacing:.2em;color:var(--red);
+    border:2px double var(--red);padding:3px 7px 2px;transform:rotate(-9deg);
+    opacity:.82;mix-blend-mode:multiply;pointer-events:none;
+  }
+  h1,h2,h3{margin:0;font-weight:800}
+  .dash{border:0;border-top:1px dashed rgba(20,19,15,.34);margin:22px 0}
+  .fine{font-size:11px;line-height:1.7;color:rgba(20,19,15,.55)}
+  .barcode{
+    height:38px;margin-top:18px;
+    background-image:repeating-linear-gradient(90deg,#14130f 0 2px,transparent 2px 4px,#14130f 4px 5px,transparent 5px 9px,#14130f 9px 12px,transparent 12px 14px,#14130f 14px 15px,transparent 15px 19px);
+    opacity:.85;
+  }
+  .screen{display:none}
+  .screen.on{display:block}
+  .btn{
+    font-family:var(--mono);font-size:14px;font-weight:700;letter-spacing:.06em;
+    border:1.6px solid var(--ink);background:var(--ink);color:var(--paper);
+    padding:14px 22px;cursor:pointer;box-shadow:4px 4px 0 rgba(20,19,15,.24);
+    transition:transform .12s ease, box-shadow .12s ease, background .12s ease;
+  }
+  .btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 rgba(20,19,15,.28)}
+  .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(20,19,15,.28)}
+  .btn.ghost{background:transparent;color:var(--ink);box-shadow:none;border-color:rgba(20,19,15,.42)}
+  .btn.ghost:hover{background:rgba(20,19,15,.06);box-shadow:none;transform:none}
+  .btn:focus-visible,.opt:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+  /* ---------- cover ---------- */
+  .cover-title{
+    font-family:var(--display);
+    font-size:clamp(34px,10.5vw,58px);
+    line-height:.98;
+    letter-spacing:.01em;
+    margin:22px 0 10px;
+    text-transform:uppercase;
+  }
+  .cover-title span{display:block}
+  .cover-sub{
+    font-size:11.5px;letter-spacing:.2em;color:rgba(20,19,15,.62);
+    text-transform:uppercase;
+  }
+  .cover-lead{
+    font-size:14px;line-height:2;margin:22px 0 0;
+  }
+  .cover-lead b{background:linear-gradient(transparent 84%, rgba(214,58,14,.34) 84%)}
+  .specs{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(20,19,15,.22);margin:24px 0 4px;border:1px solid rgba(20,19,15,.22)}
+  .specs div{background:var(--paper);padding:12px 10px;text-align:center}
+  .specs b{display:block;font-family:var(--display);font-size:24px;line-height:1;letter-spacing:.03em}
+  .specs span{display:block;font-size:10px;letter-spacing:.12em;color:rgba(20,19,15,.55);margin-top:6px}
+  .start-row{display:flex;align-items:center;gap:14px;margin-top:26px;flex-wrap:wrap}
+  .start-note{font-size:11px;color:rgba(20,19,15,.5);line-height:1.6}
+
+  /* ---------- quiz ---------- */
+  .q-top{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;letter-spacing:.12em;color:rgba(20,19,15,.6);text-transform:uppercase}
+  .q-top b{font-family:var(--display);font-size:19px;color:var(--ink);letter-spacing:.04em}
+  .progress{height:4px;background:rgba(20,19,15,.13);margin:10px 0 0;overflow:hidden}
+  .progress i{display:block;height:100%;width:0;background:var(--red);transition:width .45s cubic-bezier(.2,.8,.2,1)}
+  .q-group{
+    display:inline-block;margin-top:22px;font-size:10.5px;letter-spacing:.14em;
+    padding:4px 8px;border:1px solid rgba(20,19,15,.4);color:rgba(20,19,15,.72);
+  }
+  .q-text{
+    font-size:clamp(18px,4.6vw,23px);line-height:1.62;font-weight:800;
+    margin:14px 0 4px;letter-spacing:.01em;
+  }
+  .opts{display:flex;flex-direction:column;gap:11px;margin-top:22px}
+  .opt{
+    display:flex;gap:13px;align-items:flex-start;width:100%;text-align:left;
+    font-family:var(--mono);font-size:14px;line-height:1.6;color:var(--ink);
+    background:transparent;border:1.5px solid rgba(20,19,15,.72);
+    padding:13px 15px;cursor:pointer;box-shadow:3px 3px 0 rgba(20,19,15,.14);
+    transition:transform .12s ease, box-shadow .12s ease, background .12s ease, border-color .12s;
+  }
+  .opt:hover{background:#fffdf4;transform:translate(-1px,-1px);box-shadow:4px 4px 0 rgba(20,19,15,.2);border-color:var(--ink)}
+  .opt:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(20,19,15,.2)}
+  .opt .key{
+    flex:0 0 22px;height:22px;display:grid;place-items:center;
+    border:1.4px solid var(--ink);font-size:11px;font-weight:800;margin-top:1px;
+  }
+  .opt.chosen{background:var(--ink);color:var(--paper);border-color:var(--ink);box-shadow:none}
+  .opt.chosen .key{border-color:var(--paper);color:var(--paper)}
+  .opt.chosen:hover{transform:none}
+  .q-foot{display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:12px}
+  .prev{background:none;border:0;color:rgba(20,19,15,.55);font-family:var(--mono);font-size:12px;cursor:pointer;padding:8px 0;letter-spacing:.06em}
+  .prev:hover{color:var(--ink)}
+  .q-hint{font-size:10.5px;color:rgba(20,19,15,.4);letter-spacing:.08em}
+  .qa-wrap{min-height:392px;display:flex;flex-direction:column;justify-content:flex-start}
+
+  @keyframes printIn{
+    0%{opacity:0;transform:translateY(-12px)}
+    100%{opacity:1;transform:none}
+  }
+  .anim{animation:printIn .42s cubic-bezier(.2,.8,.2,1) both}
+
+  /* ---------- result ---------- */
+  .res-head{margin-top:14px;position:relative}
+  .res-code{font-family:var(--display);font-size:13px;letter-spacing:.22em;color:var(--red)}
+  .res-name{
+    font-size:clamp(30px,8.6vw,44px);line-height:1.14;margin:8px 0 6px;letter-spacing:.01em;
+  }
+  .res-en{font-size:10.5px;letter-spacing:.18em;color:rgba(20,19,15,.5);text-transform:uppercase}
+  .tagline{
+    margin-top:18px;font-size:clamp(16px,4.2vw,20px);line-height:1.7;font-weight:800;
+    padding-left:13px;border-left:4px solid var(--red);
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .chip{font-size:11px;padding:5px 9px;border:1px solid rgba(20,19,15,.45);letter-spacing:.05em}
+  .chip.hot{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .chip.rare{border-color:var(--red);color:var(--red)}
+  .radar-wrap{text-align:center}
+  .radar{width:min(310px,86%);height:auto;overflow:visible}
+  .chart{display:block}
+  .dims{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;margin-top:8px}
+  @media (max-width:480px){.dims{grid-template-columns:1fr}}
+  .dim{display:grid;grid-template-columns:52px 1fr 30px;align-items:center;gap:9px;font-size:11.5px}
+  .dim-name{color:rgba(20,19,15,.68);letter-spacing:.04em}
+  .dim-val{text-align:right;font-weight:800}
+  .bar{height:7px;background:rgba(20,19,15,.12);position:relative;overflow:hidden}
+  .bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--ink);transition:width 1.05s cubic-bezier(.2,.8,.2,1)}
+  .bar i.hot{background:var(--red)}
+  .sec-title{
+    font-size:11px;letter-spacing:.2em;color:rgba(20,19,15,.55);
+    text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:8px;
+  }
+  .sec-title::after{content:"";flex:1;height:1px;background:rgba(20,19,15,.16)}
+  .body-copy{font-size:14px;line-height:1.95;margin:0}
+  .bill{
+    border:1px solid rgba(20,19,15,.3);padding:14px 15px;font-size:12.5px;line-height:1.9;
+    background:rgba(255,255,255,.35);
+  }
+  .bill .row{display:flex;justify-content:space-between;gap:14px;border-bottom:1px dotted rgba(20,19,15,.28);padding:7px 0}
+  .bill .row:last-child{border-bottom:0}
+  .bill .num{font-weight:800}
+  .advice{list-style:none;margin:0;padding:0;counter-reset:adv}
+  .advice li{
+    counter-increment:adv;display:flex;gap:12px;font-size:13px;line-height:1.85;
+    padding:9px 0;border-bottom:1px dotted rgba(20,19,15,.26);
+  }
+  .advice li::before{
+    content:counter(adv,decimal-leading-zero);
+    font-family:var(--display);font-size:17px;color:var(--red);line-height:1.2;flex:0 0 26px;
+  }
+  .ach{display:flex;flex-wrap:wrap;gap:9px}
+  .ach .medal{
+    display:flex;align-items:center;gap:8px;font-size:12px;padding:8px 11px;
+    border:1.4px dashed rgba(20,19,15,.5);background:rgba(255,255,255,.3);
+  }
+  .ach .medal b{color:var(--red);font-size:10px;letter-spacing:.12em}
+  .meme{
+    font-size:12.5px;line-height:1.9;padding:13px 15px;
+    background:var(--paper-2);border-left:4px solid var(--ink);
+  }
+  .res-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:24px}
+  .res-actions .btn{flex:1 1 0;min-width:0;text-align:center;padding:14px 12px}
+  details.score-note{margin-top:20px;font-size:11.5px;color:rgba(20,19,15,.62)}
+  .disclaimer{margin:22px 0 0;padding-top:12px;border-top:1px dotted rgba(20,19,15,.28);font-size:11px;line-height:1.9;color:rgba(20,19,15,.52)}
+  details.score-note summary{cursor:pointer;letter-spacing:.08em;color:rgba(20,19,15,.72)}
+  details.score-note p{line-height:1.9;margin:10px 0 0}
+  .footnote{color:rgba(255,255,255,.44);font-size:10.5px;text-align:center;margin:20px 4px 0;line-height:1.8;letter-spacing:.04em}
+  .toast{
+    position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);
+    background:var(--paper);color:var(--ink);border:1.6px solid var(--ink);
+    padding:11px 18px;font-size:12.5px;letter-spacing:.05em;
+    box-shadow:4px 4px 0 rgba(0,0,0,.4);opacity:0;pointer-events:none;
+    transition:opacity .22s, transform .22s;z-index:20;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  /* 宽屏：票据加宽，结果页图表左右分栏 */
+  @media (min-width:900px){
+    body{padding:56px 0 92px}
+    .stage{max-width:840px}
+    .ticket-body{padding:50px 40px 44px}
+    .cover-lead{font-size:15px}
+    .cover-title{font-size:64px}
+    .q-text{font-size:25px}
+    .res-name{font-size:46px}
+    .chart{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:10px 26px;align-items:center}
+    .chart .dims{margin-top:0}
+    .radar{width:min(360px,100%)}
+    .qa-wrap{min-height:430px}
+  }
+  /* 窄屏收口 */
+  @media (max-width:400px){
+    .specs b{font-size:20px}
+    .specs span{font-size:9.5px;letter-spacing:.06em}
+    .res-name{font-size:28px}
+    .chip{font-size:10.5px;padding:4px 7px}
+    .q-text{font-size:17px}
+    .opt{font-size:13.5px;padding:12px 13px;gap:11px}
+    .res-actions .btn{font-size:13px;padding:13px 10px}
+    .q-hint{display:none}
+    .radar{width:100%}
+  }
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="ticket">
+    <div class="edge top"></div>
+    <div class="ticket-body">
+      <div class="eyebrow">
+        <span>QBTI / 消费人格鉴定所</span>
+        <span id="ledgerNo">NO.2026-0123</span>
+      </div>
+
+      <!-- ============ 封面 ============ -->
+      <section id="screen-cover" class="screen on">
+        <div class="stamp">已 鉴 定</div>
+        <h1 class="cover-title"><span>消费人格</span><span>鉴定所</span></h1>
+        <div class="cover-sub">Qianbao Behavior Type Indicator</div>
+
+        <p class="cover-lead">
+          15 道题，不给总分，只看你<b>钱往哪边走</b>。<br>
+          有人把钱变成存款，有人把钱变成气场，<br>
+          也有人把钱变成了下个月的自己。
+        </p>
+
+        <div class="specs">
+          <div><b>15</b><span>题 · 3 分钟</span></div>
+          <div><b>6</b><span>维 · 交叉计分</span></div>
+          <div><b>18</b><span>种结果</span></div>
+        </div>
+
+        <div class="start-row">
+          <button class="btn" id="startBtn">开始打印我的账单</button>
+          <span class="start-note">没有标准答案<br>选第一反应就好</span>
+        </div>
+
+        <div class="barcode"></div>
+        <div class="fine" style="margin-top:10px">柜台 03 · 操作员 SYSTEM · 请勿折叠小票</div>
+      </section>
+
+      <!-- ============ 答题 ============ -->
+      <section id="screen-quiz" class="screen">
+        <div class="q-top">
+          <span id="qGroup">压岁钱篇</span>
+          <span><b id="qNow">01</b> / 15</span>
+        </div>
+        <div class="progress"><i id="qBar"></i></div>
+
+        <div class="qa-wrap" id="qaWrap">
+          <div id="qCard">
+            <span class="q-group" id="qTag">SECTION 01</span>
+            <h2 class="q-text" id="qText"></h2>
+            <div class="opts" id="qOpts"></div>
+          </div>
+        </div>
+
+        <div class="q-foot">
+          <button class="prev" id="prevBtn" style="visibility:hidden">← 上一题</button>
+          <span class="q-hint">点选后自动进入下一题</span>
+        </div>
+      </section>
+
+      <!-- ============ 结果 ============ -->
+      <section id="screen-result" class="screen">
+        <div class="stamp">已 鉴 定</div>
+        <div id="resRoot"></div>
+        <div class="res-actions">
+          <button class="btn" id="copyBtn">复制结果文案</button>
+          <button class="btn ghost" id="againBtn">重新测一次</button>
+        </div>
+        <p class="disclaimer">以上结果由你这 15 道题的即时选择生成，仅供娱乐与自我观察参考，不构成任何消费、理财或投资建议，也不代表对个人经济状况的评价。</p>
+        <details class="score-note">
+          <summary>这分数是怎么算出来的？</summary>
+          <p>每题不只有一个分数，而是同时给六个维度加减：蓄水、计划、冲动、情绪、排面、抗风险。答完后把每个维度换算成 0-100，先看「冲动 vs 克制」和「排面 vs 实用」两条轴落在哪个象限，再取该象限里你最强的那一维，组合成 16 种人格。极端的答题模式还会触发隐藏结果。</p>
+        </details>
+        <div class="barcode"></div>
+        <div class="fine" style="margin-top:10px" id="resFoot"></div>
+      </section>
+    </div>
+    <div class="edge bottom"></div>
+  </div>
+  <p class="footnote">娱乐向消费人格测验 · 结果仅供参考<br>不构成任何理财建议，钱是你的，账单也是你的</p>
+</main>
+<div class="toast" id="toast">已复制</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var DIMS = ["S","P","I","E","F","R"];
+  var LABEL = {S:"蓄水",P:"计划",I:"冲动",E:"情绪",F:"排面",R:"抗风险"};
+  var ROMAN = {S:"SAVE",P:"PLAN",I:"IMPULSE",E:"EMOTION",F:"FACE",R:"RESILIENCE"};
+
+  var QS = [
+    { g:"压岁钱篇", tag:"SECTION 01", q:"过年收到 5000 块压岁钱，你的第一反应是？",
+      o:[
+        {t:"秒转定期，一分不动，稳。", s:{S:3,P:1}},
+        {t:"冲那个犹豫了三个月的购物车，种草不能白种。", s:{I:3,E:2}},
+        {t:"先把花呗填平，剩下的再说。", s:{R:2,P:1,I:-1}},
+        {t:"2000 存、1000 投资自己、2000 今晚吃好的。", s:{S:2,P:2,E:1}}
+      ]},
+    { g:"压岁钱篇", tag:"SECTION 01", q:"你会给这笔钱定使用计划吗？",
+      o:[
+        {t:"做预算表，精确到个位数，还留了一列备注。", s:{P:3,S:2}},
+        {t:"心里大概有个数，执行起来看心情。", s:{P:1,I:1}},
+        {t:"计划赶不上变化，花完再复盘。", s:{I:3,P:-1}},
+        {t:"不计划，反正最后都会变成外卖。", s:{I:2,E:1,R:-1}}
+      ]},
+    { g:"压岁钱篇", tag:"SECTION 01", q:"如果这笔钱只能拿来「投资」，你投哪？",
+      o:[
+        {t:"银行定期或稳健理财，睡得着最重要。", s:{S:3,R:2}},
+        {t:"报课、考证、买书，投资大脑。", s:{P:2,S:1}},
+        {t:"演唱会门票或者游戏皮肤，投资快乐。", s:{E:3,I:2,F:1}},
+        {t:"放余额宝，随时能取才有安全感。", s:{S:1,R:1}}
+      ]},
+    { g:"日常消费篇", tag:"SECTION 02", q:"早八路上，咖啡和奶茶你怎么解决？",
+      o:[
+        {t:"9.9 的券不出我不喝，原价是智商税。", s:{S:2,P:1}},
+        {t:"每天一杯，续命是刚需不是消费。", s:{E:2,I:2,F:1}},
+        {t:"有券就囤，冰箱里三杯还没拆封。", s:{I:2,E:1}},
+        {t:"自带保温杯，白开水加枸杞。", s:{S:3,F:-1}}
+      ]},
+    { g:"日常消费篇", tag:"SECTION 02", q:"生活费到账那天，你的动作是？",
+      o:[
+        {t:"先划固定比例进「动不了」的账户。", s:{S:3,P:2}},
+        {t:"先交房租话费，剩下的按周分。", s:{P:2,R:1}},
+        {t:"随便花，月底自有天收。", s:{I:3,P:-1,R:-1}},
+        {t:"先把想买的清一遍，剩下才叫生活费。", s:{I:2,E:2}}
+      ]},
+    { g:"日常消费篇", tag:"SECTION 02", q:"记账这件事，你的状态是？",
+      o:[
+        {t:"每天记，月底复盘，Excel 里还有公式。", s:{P:3,S:1}},
+        {t:"大额会记，小额随缘。", s:{P:1}},
+        {t:"从不记，钱怎么没的至今是悬案。", s:{I:2,P:-1,R:-1}},
+        {t:"下了记账 App，连续打开过三天。", s:{P:1,I:1}}
+      ]},
+    { g:"购物心理篇", tag:"SECTION 03", q:"直播间弹出「最后 3 分钟」，你？",
+      o:[
+        {t:"手比脑子快，先付款再思考。", s:{I:3,E:1}},
+        {t:"加购物车，冷静 24 小时再决定。", s:{P:2,I:-1}},
+        {t:"凑满减，顺手加三件不知道干嘛的。", s:{I:2,P:1}},
+        {t:"划走，主播的眼泪和我无关。", s:{S:2,P:1}}
+      ]},
+    { g:"购物心理篇", tag:"SECTION 03", q:"同学群里人手一个的新玩意儿，你？",
+      o:[
+        {t:"必须拥有，不然聊天都插不上话。", s:{F:3,I:2}},
+        {t:"有点心动，先查三天评测和价格。", s:{P:2}},
+        {t:"无感，我需要了才买。", s:{S:2,F:-1}},
+        {t:"等他们玩腻了，收个二手的。", s:{S:1,P:2,F:-1}}
+      ]},
+    { g:"购物心理篇", tag:"SECTION 03", q:"买衣服时，你最看重的是？",
+      o:[
+        {t:"便宜，同款直接买三个颜色。", s:{S:2,I:1}},
+        {t:"品牌和质感，贵一点也值。", s:{F:3,E:1}},
+        {t:"百搭耐穿，一件顶五件。", s:{S:2,P:1}},
+        {t:"看眼缘，喜欢就买，不管穿几次。", s:{I:3,E:2}}
+      ]},
+    { g:"购物心理篇", tag:"SECTION 03", q:"收到一件不太满意的快递，你？",
+      o:[
+        {t:"嫌麻烦，直接塞进衣柜吃灰。", s:{I:1,P:-1,R:-1}},
+        {t:"坚决退，运费自己贴也退。", s:{P:2,S:1}},
+        {t:"凑合着用，下次长记性。", s:{R:1}},
+        {t:"挂二手平台卖掉，卖不掉就送人。", s:{P:2,S:1}}
+      ]},
+    { g:"突发状况篇", tag:"SECTION 04", q:"手机摔了要 2000 修，你余额只有 500。",
+      o:[
+        {t:"分期或者借呗先修，没手机活不了。", s:{R:-2,I:2,F:1}},
+        {t:"胶带粘一下先用着，等下个月生活费。", s:{S:2,R:1}},
+        {t:"找朋友周转，下个月立马还。", s:{R:1}},
+        {t:"先买个二手备用机顶着。", s:{P:1,S:1,R:1}}
+      ]},
+    { g:"突发状况篇", tag:"SECTION 04", q:"如果下个月生活费突然减半，你会？",
+      o:[
+        {t:"提前拉表，砍掉所有非必要开支。", s:{P:3,S:2}},
+        {t:"焦虑三天，然后慢慢适应。", s:{R:1}},
+        {t:"肯定不够花，只能找家里或者借钱。", s:{R:-2,I:1}},
+        {t:"把囤的泡面和券全翻出来，能扛。", s:{P:2,S:1}}
+      ]},
+    { g:"突发状况篇", tag:"SECTION 04", q:"你有「应急备用金」这个概念吗？",
+      o:[
+        {t:"有，够三到六个月开销，还单独开了张卡。", s:{S:3,R:3}},
+        {t:"有概念，但还没存够。", s:{S:1,R:1}},
+        {t:"没有，活在当下最重要。", s:{I:2,R:-2}},
+        {t:"有，但上个月刚被购物节吃掉了。", s:{I:2,R:-1,S:1}}
+      ]},
+    { g:"突发状况篇", tag:"SECTION 04", q:"对「超前消费」（花呗、白条、分期）的态度？",
+      o:[
+        {t:"坚决不用，有多少花多少。", s:{S:3,R:2}},
+        {t:"只真急的时候用，从不拖到最后一天。", s:{P:2,R:1}},
+        {t:"习惯了分期，反正每个月都还得上。", s:{I:3,R:-2}},
+        {t:"被利息教育过一次，现在能不用就不用。", s:{R:2,S:1}}
+      ]},
+    { g:"最后一道", tag:"SECTION 05", q:"现在白给你 1000 块，只能选一样，你要？",
+      o:[
+        {t:"存起来，当没这回事。", s:{S:3,P:1}},
+        {t:"买点一直舍不得买的，犒劳自己。", s:{E:3,I:1}},
+        {t:"请朋友吃一顿，快乐要分享。", s:{F:3,E:1}},
+        {t:"买工具、买课，让自己更值钱。", s:{P:2,S:1}}
+      ]}
+  ];
+
+  var TYPES = {
+    "TL-P":{code:"QBTI-11",name:"券后诸葛亮",en:"THE COUPON STRATEGIST",
+      tl:"原价，是对没做功课的人的惩罚。",
+      tags:["比价三维建模","优惠券档案馆","购物车冷静期"],
+      profile:"你手机里有一个专门的相册，存的全是截图——不是自拍，是历史低价。别人买东西靠心动，你靠交叉验证：三个平台、两家比价工具、一条差评都不放过。你不是没钱，你是不允许自己买贵。",
+      bill:"年度账单预测：成交 87 单，退货 0 单，省下的钱够再买一台同款。",
+      advice:["省下来的钱要真的转进卡里，别变成「下一个更便宜的目标」。","每个月允许自己原价买一次刚需，练习不心疼。","比价超过 20 分钟就直接下单，你的时间也标着价。"],
+      meme:"你的搜索记录：「XX 平替」「XX 历史最低」「XX 值不值得买」"},
+    "TL-S":{code:"QBTI-12",name:"平替鉴赏家",en:"THE ALTERNATIVE CONNOISSEUR",
+      tl:"不是买不起，是正品不值这个价。",
+      tags:["同源工厂挖掘机","质感优先","反品牌税"],
+      profile:"你能一眼看出这件衣服的走线值不值 899，也能在批发网站上翻到同源工厂。你把消费当成解谜：花小钱，办大事，还要看起来毫不费力。你的快乐来自「我知道内幕」。",
+      bill:"年度账单预测：单品均价 128 元，穿出来的气质 1280 元。",
+      advice:["有些东西确实一分钱一分货，比如鞋和床。","平替买多了也是浪费，算总账别只算单价。","偶尔为设计本身付费，那不叫智商税。"],
+      meme:"你的口头禅：「这个是同厂的」「代工厂其实是一家」"},
+    "TL-F":{code:"QBTI-13",name:"精致穷·持证",en:"CERTIFIED ELEGANTLY BROKE",
+      tl:"卡里三位数，身上四位数。",
+      tags:["只贵在看得见的地方","奶茶可以省包不行","账单刺客"],
+      profile:"你的省钱是有方向的：奶茶可以喝最便宜的，包必须是那个牌子。你愿意为「被看见的部分」付费，也愿意为它吃半个月食堂。你不觉得苦，因为镜子里的自己很值。",
+      bill:"年度账单预测：餐饮支出下降 34%，穿搭支出上升 210%。",
+      advice:["给自己设一个「看得见预算」，超了就等下个月。","省什么都别省到身体上。","你的价值不由那只包决定，但它确实让你开心，那就别内耗。"],
+      meme:"朋友圈九宫格：前八张精修，第九张是食堂。"},
+    "TL-R":{code:"QBTI-14",name:"体面守门员",en:"THE DIGNITY GOALKEEPER",
+      tl:"可以花，但不能欠。",
+      tags:["零负债信仰","排面自费","抗诱惑门将"],
+      profile:"你不是不心动，你是心动之后还要看一眼余额。你把「体面」和「欠钱」分得特别清：想要的东西可以买，但必须是自己兜里的钱。朋友替你买单，你会记着，下次一定还。",
+      bill:"年度账单预测：分期笔数 0，催收电话 0，睡踏实的夜晚 365。",
+      advice:["不欠钱很好，但别把「不敢花」当美德。","该投资自己的时候别抠门。","允许自己有一次完全没理由的消费。"],
+      meme:"你的记账备注：「这笔是奖励」「这笔是必须」「这笔是手滑」"},
+    "TR-I":{code:"QBTI-21",name:"首发战神",en:"THE DAY-ONE WARRIOR",
+      tl:"抢在所有人前面下单，包括后悔。",
+      tags:["手速优先于理智","预售即开战","后悔但下次还来"],
+      profile:"你有一套完整的抢购流程：定闹钟、提前登录、手指悬在屏幕上。你不是不知道会后悔，你只是更怕错过。拆快递那三分钟，是你人生性价比最高的三分钟。",
+      bill:"年度账单预测：预售定金 19 笔，其中 6 笔忘了付尾款。",
+      advice:["预售定金单独记账，别当它不存在。","下单前问一句：没有优惠我也会买吗？","把「抢到」的快乐和「拥有」的快乐分开。"],
+      meme:"你的相册：拆快递现场 200 张，真正用起来的 3 张。"},
+    "TR-E":{code:"QBTI-22",name:"情绪价值采购员",en:"THE MOOD PURCHASER",
+      tl:"我买的不是东西，是今天撑下去的理由。",
+      tags:["情绪先行","为氛围付费","快乐计价器"],
+      profile:"你有一套隐秘的消费逻辑：不开心要买，开心更要买。一杯奶茶不是为了喝，是为了给今天画个句号。你的账单不好看，但你的情绪曲线异常平稳。",
+      bill:"年度账单预测：奶茶 214 杯，其中 180 杯备注「奖励自己」。",
+      advice:["情绪消费没问题，但给它一个上限，比如每月 300。","至少培养两个不花钱的安慰方式。","记下「买完还是难过」的单子，下次别买。"],
+      meme:"你的购物车分组：「今天很累」「今天很棒」「今天算了」"},
+    "TR-F":{code:"QBTI-23",name:"排面守恒定律",en:"THE FACE-KEEPER",
+      tl:"我的钱没有消失，它变成了我的气场。",
+      tags:["场合优先","体面刚需","社交投资"],
+      profile:"你花钱有一套场合逻辑：见人要体面，聚会不能缩，礼物必须拿得出手。你不觉得这叫虚荣，你认为这是维护关系的成本。你的账本很难看，但你的人缘很好。",
+      bill:"年度账单预测：请客 41 次，被回请 38 次，净亏 -3 顿。",
+      advice:["排面可以摊薄，不必每次都顶格。","真朋友不会因为一顿饭看轻你。","留一笔「只为自己花」的钱。"],
+      meme:"你的口头禅：「这顿我来」「别抢了别抢了」"},
+    "TR-R":{code:"QBTI-24",name:"有底气的莽",en:"THE CONFIDENT SPENDER",
+      tl:"不是乱花，是知道自己扛得住。",
+      tags:["敢花敢赚","风险耐受高","现金流自信"],
+      profile:"你敢在没攒够的时候买大件，因为你相信自己能挣回来。你的底气不是家里给的，是那句「我下个月肯定能搞定」——而且大多数时候，你真的搞定了。",
+      bill:"年度账单预测：大额支出 5 笔，全部在下个季度还清。",
+      advice:["自信是资产，但请留三个月缓冲。","把「肯定能搞定」写成计划，别只写在脑子里。","一次黑天鹅就能吃掉三年的底气。"],
+      meme:"你的心理活动：「先买，钱会自己想办法」"},
+    "BL-S":{code:"QBTI-31",name:"电子貔貅",en:"THE DIGITAL PIXIU",
+      tl:"只进不出，服务器都替我存款。",
+      tags:["储蓄本能","反消费主义","余额安全感"],
+      profile:"你的银行卡像一只闭着嘴的貔貅。你不是买不起，是「花出去」这个动作本身让你不适。你从促销页面滑过去的样子，像一个看破红尘的人。",
+      bill:"年度账单预测：支出占收入 41%，剩下 59% 在账户里安静躺着。",
+      advice:["钱躺着会缩水，至少让它跑赢通胀。","省下来的时间，也花一点在自己身上。","试着每月「浪费」100 块，练习松弛感。"],
+      meme:"你的消费观：不买，立省 100%。"},
+    "BL-P":{code:"QBTI-32",name:"人间计算器",en:"THE HUMAN CALCULATOR",
+      tl:"三秒内报出每克单价，还能顺手算运费。",
+      tags:["单位价格本能","Excel 人格","决策不靠感觉"],
+      profile:"你买东西前会在脑子里跑一遍公式：单价、运费、使用频次、折旧年限。你的购物车很干净，因为不需要的东西根本进不来。别人问值不值，你能直接给出一张表。",
+      bill:"年度账单预测：退货率 3%，闲置率 4%，后悔率 0%。",
+      advice:["有些快乐算不出单位价格。","别让「最优解」拖住你，有时候差不多就行。","给情绪留一栏预算，写在最后一列。"],
+      meme:"你的聊天记录：一张 Excel 截图，配文「我算过了」"},
+    "BL-R":{code:"QBTI-33",name:"风险绝缘体",en:"THE RISK INSULATOR",
+      tl:"天塌下来，我有备用金。",
+      tags:["三个月缓冲","保险思维","应急包人格"],
+      profile:"你的备忘录里有一张「最坏情况清单」：失业、生病、设备报废，每一项后面都跟着一个数字。你不是悲观，你是提前把最难走的那条路铺平了。",
+      bill:"年度账单预测：应急支出 2 笔，均未动用信用卡。",
+      advice:["备用金够了，就该往上加一点进攻性。","别把所有风险都自己扛，保险也是一种工具。","允许计划之外的好事发生。"],
+      meme:"你的座右铭：「可以不用，但不能没有」"},
+    "BL-F":{code:"QBTI-34",name:"隐藏体面人",en:"THE HIDDEN ELEGANT",
+      tl:"嘴上说无所谓，心里其实很在意。",
+      tags:["低调但讲究","隐性排面","怕被说虚荣"],
+      profile:"你会说「随便穿穿」，但那件毛衣是走了三家店才决定的。你不追显眼的logo，但在意质感和场合是否得体。你的体面藏在细节里，懂的人才看得出来。",
+      bill:"年度账单预测：单价不高，但每件都穿了三年以上。",
+      advice:["承认自己在乎，一点也不丢人。","该显摆的时候显摆一下，没人会扣你分。","别为了「看起来不虚荣」委屈自己。"],
+      meme:"你的口头禅：「随便买的」「真的不贵」"},
+    "BR-I":{code:"QBTI-41",name:"满减特种兵",en:"THE DISCOUNT COMMANDO",
+      tl:"为了省 20，花了 200，还觉得自己赢了。",
+      tags:["凑单成瘾","优惠券战术","战果驱动"],
+      profile:"你打开购物 App 的第一件事是看有没有券。为了满 300 减 50，你能精准找到那件 30 块的东西凑进去，哪怕它毫无用处。你享受的不是商品，是「我赢了」的那一秒。",
+      bill:"年度账单预测：凑单商品 63 件，实际使用 4 件。",
+      advice:["凑单前先问：不凑的话我会买吗？","把省下的钱单独转出去，否则等于没省。","优惠是商家放的钩子，不是你的战绩。"],
+      meme:"你的状态：「还差 18 块，随便加点什么」"},
+    "BR-E":{code:"QBTI-42",name:"平价快乐批发商",en:"THE BARGAIN JOY WHOLESALER",
+      tl:"9 块 9 买一整天好心情，这买卖不亏。",
+      tags:["小确幸驱动","低价高频","快乐经济学"],
+      profile:"你不追求大件，你追求「今天有点小惊喜」。一杯、一支、一个盲盒，单价低到不用犹豫，快乐却来得特别快。你的幸福密度很高，账单金额却不高。",
+      bill:"年度账单预测：单笔均价 13.4 元，全年 400 多笔小快乐。",
+      advice:["小额高频也要汇总看，一年也是四位数。","快乐可以更便宜，散步和晒太阳免费。","别拿「反正不贵」当免检通道。"],
+      meme:"你的购物车：「9.9 包邮」「第二件半价」「买三免一」"},
+    "BR-F":{code:"QBTI-43",name:"暗搓搓显摆",en:"THE SUBTLE SHOW-OFF",
+      tl:"不买贵的，但必须被看见。",
+      tags:["社交可见度","性价比式炫耀","点赞驱动"],
+      profile:"你不会买奢侈品，但你会在意这条裙子在照片里好不好看。你的消费决策里有个隐藏变量：发出去能有多少赞。你不铺张，但你需要回应。",
+      bill:"年度账单预测：拍照专用单品 27 件，日常复穿 6 件。",
+      advice:["买之前想一下：不发朋友圈我还会买吗？","赞是别人的，账单是你的。","找到那种不需要观众也喜欢的东西。"],
+      meme:"你的动作：拍完照，把衣服塞回衣柜。"},
+    "BR-R":{code:"QBTI-44",name:"月底冲刺选手",en:"THE MONTH-END SPRINTER",
+      tl:"余额 12 元，也能活出仪式感。",
+      tags:["极限生存","碎片化预算","乐观主义"],
+      profile:"你有一种罕见的能力：把最后 50 块花出 500 块的排面。你熟悉每一个一元购，也知道哪家便利店晚上八点打折。月底的你，是整个宿舍最会过日子的人。",
+      bill:"年度账单预测：月末三天支出占全月 31%，主要流向泡面和解压玩具。",
+      advice:["前 10 天就存钱，别指望月底有剩。","把「极限操作」的精力换成提前规划。","你已经很会省了，缺的只是一点缓冲。"],
+      meme:"你的搜索记录：「10 块钱吃什么」「泡面 100 种做法」"},
+    "X-0":{code:"QBTI-00",name:"一键复读机",en:"THE ONE-TRICK REPEATER",
+      tl:"15 题同一个选项，你到底在坚持什么。",
+      tags:["全票通过","行为艺术","拒绝内耗"],
+      profile:"你全程没有犹豫，也没有看题。你要么是手滑，要么是那种决定了就不回头的人。不管哪一种，这份报告都值得裱起来。",
+      bill:"年度账单预测：无法预测，因为你根本没在选。",
+      advice:["认真再做一次。","真的，再做一次。","好吧，你赢了。"],
+      meme:"你的答题策略：闭眼，连点，交付命运。"},
+    "X-99":{code:"QBTI-99",name:"薛定谔的钱包",en:"SCHRODINGER'S WALLET",
+      tl:"每一维都不高不低，打开之前不知道有没有钱。",
+      tags:["六边形战士","极度均衡","无法归类"],
+      profile:"你是最稀缺的那种人：六个维度全部落在中间。你不极端省钱，也不疯狂剁手；你有计划，但也常常破功。你的钱包在观测之前，处于有钱和没钱的叠加态。",
+      bill:"年度账单预测：支出与收入几乎持平，误差不超过 200。",
+      advice:["均衡是优点，但你需要一个明确目标。","稍微偏一点，人生才有斜率。","保持，你已经比大多数人清醒。"],
+      meme:"你的状态：不富不穷，不慌不忙，不上不下。"}
+  };
+
+  var QUAD = {
+    TL:{cands:["P","S","F","R"], name:"克制 × 排面"},
+    TR:{cands:["I","E","F","R"], name:"冲动 × 排面"},
+    BL:{cands:["S","P","R","F"], name:"克制 × 实用"},
+    BR:{cands:["I","E","F","R"], name:"冲动 × 实用"}
+  };
+
+  var ACHIEVEMENTS = [
+    {id:"vault", t:"人形定存", d:"蓄水与抗风险双高"},
+    {id:"moon", t:"月光打印机", d:"情绪拉满、储蓄见底"},
+    {id:"face", t:"排面天花板", d:"排面维度爆表"},
+    {id:"emo", t:"情绪批发商", d:"情绪消费重度依赖"},
+    {id:"judge", t:"反消费判官", d:"蓄水与计划双高"},
+    {id:"hexa", t:"六边形战士", d:"所有维度都在中段"},
+    {id:"speed", t:"手速加持", d:"25 秒内答完 15 题"},
+    {id:"linger", t:"纠结体质", d:"反复修改过答案"}
+  ];
+
+  var state = {idx:0, answers:[], t0:0, back:0, locked:false, elapsed:0};
+  var LAST = null;
+
+  var $ = function(s){ return document.querySelector(s); };
+
+  // 逐题归一化：只让真正考察该维度的题目参与，并以该题均值为零点，避免某维被选项分布带偏
+  var TEND = [];
+  QS.forEach(function(q){
+    var map = {};
+    DIMS.forEach(function(d){
+      var vals = q.o.map(function(o){ return o.s[d] || 0; });
+      var mean = 0, maxAbs = 0;
+      vals.forEach(function(v){ mean += v; });
+      mean = mean / vals.length;
+      vals.forEach(function(v){ maxAbs = Math.max(maxAbs, Math.abs(v - mean)); });
+      if(maxAbs === 0) return;
+      map[d] = {mean:mean, maxAbs:maxAbs};
+    });
+    TEND.push(map);
+  });
+
+  function show(id){
+    var list = document.querySelectorAll(".screen");
+    for(var i=0;i<list.length;i++) list[i].classList.toggle("on", list[i].id===id);
+  }
+
+  function pad(n){ return n<10 ? "0"+n : ""+n; }
+
+  /* ---------- quiz ---------- */
+  function renderQ(){
+    var q = QS[state.idx];
+    $("#qGroup").textContent = q.g;
+    $("#qNow").textContent = pad(state.idx+1);
+    $("#qTag").textContent = q.tag;
+    $("#qText").textContent = q.q;
+    $("#qBar").style.width = ((state.idx)/QS.length*100) + "%";
+    $("#prevBtn").style.visibility = state.idx>0 ? "visible" : "hidden";
+
+    var wrap = $("#qOpts");
+    wrap.innerHTML = "";
+    var letters = ["A","B","C","D"];
+    q.o.forEach(function(o, i){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt";
+      b.innerHTML = '<span class="key">'+letters[i]+'</span><span class="txt"></span>';
+      b.querySelector(".txt").textContent = o.t;
+      if(state.answers[state.idx] === i) b.classList.add("chosen");
+      b.addEventListener("click", function(){ pick(i, b); });
+      wrap.appendChild(b);
+    });
+
+    var card = $("#qCard");
+    card.classList.remove("anim");
+    void card.offsetWidth;
+    card.classList.add("anim");
+  }
+
+  function pick(i, el){
+    if(state.locked) return;
+    state.locked = true;
+    state.answers[state.idx] = i;
+    if(el){
+      var sib = el.parentNode.querySelectorAll(".opt");
+      for(var k=0;k<sib.length;k++) sib[k].classList.remove("chosen");
+      el.classList.add("chosen");
+    }
+    setTimeout(function(){
+      state.locked = false;
+      if(state.idx === QS.length-1){
+        finish();
+      }else{
+        state.idx++;
+        renderQ();
+        $("#qBar").style.width = (state.idx/QS.length*100) + "%";
+      }
+    }, 250);
+  }
+
+  function prev(){
+    if(state.idx === 0) return;
+    state.idx--;
+    state.back++;
+    renderQ();
+  }
+
+  function start(){
+    state = {idx:0, answers:[], t0:Date.now(), back:0, locked:false, elapsed:0};
+    show("screen-quiz");
+    renderQ();
+    $("#qBar").style.width = "0%";
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+
+  /* ---------- scoring ---------- */
+  function scoreAll(){
+    var sum = {}, cnt = {}, score = {};
+    DIMS.forEach(function(d){ sum[d] = 0; cnt[d] = 0; });
+    state.answers.forEach(function(a, qi){
+      var o = QS[qi].o[a];
+      if(!o) return;
+      var map = TEND[qi];
+      DIMS.forEach(function(d){
+        if(!map[d]) return;
+        var v = o.s[d] || 0;
+        sum[d] += (v - map[d].mean) / map[d].maxAbs;   // 统一拉成 -1 ~ 1
+        cnt[d] += 1;
+      });
+    });
+    DIMS.forEach(function(d){
+      var v = cnt[d] ? 50 + 50 * (sum[d] / cnt[d]) : 50;
+      score[d] = Math.max(0, Math.min(100, Math.round(v)));
+    });
+    return score;
+  }
+
+  function decide(score){
+    var S=score.S, P=score.P, I=score.I, E=score.E, F=score.F, R=score.R;
+
+    // 隐藏：全选同一项
+    var allSame = state.answers.length === QS.length &&
+      state.answers.every(function(a){ return a === state.answers[0]; });
+    if(allSame) return {key:"X-0", hidden:true};
+
+    // 隐藏：所有维度都死死卡在中间
+    var balanced = DIMS.every(function(d){ return score[d] >= 46 && score[d] <= 54; });
+    if(balanced) return {key:"X-99", hidden:true};
+
+    var x = (I+E)/2 - (S+P)/2;          // 右=冲动
+    var y = F - (S+P)/2;                 // 上=排面
+    var quad = x >= 0 ? (y >= 0 ? "TR" : "BR") : (y >= 0 ? "TL" : "BL");
+
+    var cands = QUAD[quad].cands;
+    var best = cands[0], bestV = -1;
+    cands.forEach(function(d){
+      if(score[d] > bestV){ bestV = score[d]; best = d; }
+    });
+    return {key: quad + "-" + best, quad: quad, hidden:false};
+  }
+
+  function rarityOf(score){
+    var sum = 0;
+    DIMS.forEach(function(d){ sum += Math.abs(score[d]-50); });
+    var dev = sum/6;
+    if(dev >= 19) return {t:"传说", n:4};
+    if(dev >= 15) return {t:"史诗", n:3};
+    if(dev >= 11) return {t:"稀有", n:2};
+    return {t:"普通", n:1};
+  }
+
+  function achievements(score){
+    var out = [];
+    function has(id){ return out.some(function(a){ return a.id===id; }); }
+    function add(id){ if(!has(id)){ ACHIEVEMENTS.forEach(function(a){ if(a.id===id) out.push(a); }); } }
+    if(score.S>=85 && score.R>=85) add("vault");
+    if(score.E>=85 && score.S<=25) add("moon");
+    if(score.F>=90) add("face");
+    if(score.E>=90) add("emo");
+    if(score.S>=85 && score.P>=85) add("judge");
+    if(DIMS.every(function(d){ return score[d]>=45 && score[d]<=58; })) add("hexa");
+    if(state.elapsed > 0 && state.elapsed < 25000) add("speed");
+    if(state.back >= 3) add("linger");
+    return out;
+  }
+
+  /* ---------- result render ---------- */
+  function radarSVG(score){
+    var order = ["S","P","I","E","F","R"];
+    var cx = 120, cy = 126, R = 86;
+    var ang = function(i){ return -Math.PI/2 + i*Math.PI/3; };
+    var pos = function(i, r){ return [cx + Math.cos(ang(i))*r, cy + Math.sin(ang(i))*r]; };
+    var g = "";
+
+    [0.25,0.5,0.75,1].forEach(function(k){
+      var pts = order.map(function(_,i){ return pos(i,R*k).map(function(n){return n.toFixed(1);}).join(","); }).join(" ");
+      g += '<polygon points="'+pts+'" fill="none" stroke="#14130f" stroke-opacity="'+(k===1?0.5:0.16)+'" stroke-width="1"/>';
+    });
+
+    order.forEach(function(d,i){
+      var p = pos(i,R);
+      g += '<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" stroke="#14130f" stroke-opacity=".16"/>';
+      var lp = pos(i, R+21);
+      var anchor = "middle";
+      var c = Math.cos(ang(i));
+      if(c > 0.35) anchor = "start";
+      if(c < -0.35) anchor = "end";
+      g += '<text x="'+lp[0].toFixed(1)+'" y="'+lp[1].toFixed(1)+'" text-anchor="'+anchor+'" font-size="10" fill="#14130f" opacity=".66">'+LABEL[d]+'</text>';
+      g += '<text x="'+lp[0].toFixed(1)+'" y="'+(lp[1]+12).toFixed(1)+'" text-anchor="'+anchor+'" font-size="10.5" font-weight="700" fill="#14130f" opacity=".92">'+score[d]+'</text>';
+    });
+
+    var pts = order.map(function(d,i){ return pos(i, R*score[d]/100); });
+    var polyPts = pts.map(function(p){ return p.map(function(n){return n.toFixed(1);}).join(","); }).join(" ");
+    g += '<polygon id="radarPoly" points="'+polyPts+'" fill="rgba(214,58,14,.24)" stroke="#d63a0e" stroke-width="1.7" stroke-linejoin="round"/>';
+    pts.forEach(function(p){
+      g += '<circle class="rv" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="2.8" fill="#d63a0e"/>';
+    });
+
+    window.__radar = {cx:cx, cy:cy, pts:pts};
+    return '<svg class="radar" viewBox="0 0 240 254" role="img" aria-label="六维消费人格雷达图">'+g+'</svg>';
+  }
+
+  function animateRadar(){
+    var poly = $("#radarPoly");
+    if(!poly || !window.__radar) return;
+    var cx = window.__radar.cx, cy = window.__radar.cy, pts = window.__radar.pts;
+    var circles = document.querySelectorAll(".rv");
+    var t0 = performance.now(), dur = 760, settled = false;
+    var finalPts = pts.map(function(p){ return p[0].toFixed(1)+","+p[1].toFixed(1); }).join(" ");
+    function settle(){
+      if(settled) return;
+      settled = true;
+      poly.setAttribute("points", finalPts);
+      for(var i=0;i<circles.length;i++){
+        circles[i].setAttribute("cx", pts[i][0].toFixed(1));
+        circles[i].setAttribute("cy", pts[i][1].toFixed(1));
+      }
+    }
+    setTimeout(settle, dur + 200);
+    function ease(t){ return 1 - Math.pow(1-t, 3); }
+    function frame(now){
+      if(settled) return;
+      var k = ease(Math.min(1, (now-t0)/dur));
+      poly.setAttribute("points", pts.map(function(p){
+        return (cx+(p[0]-cx)*k).toFixed(1)+","+(cy+(p[1]-cy)*k).toFixed(1);
+      }).join(" "));
+      for(var i=0;i<circles.length;i++){
+        circles[i].setAttribute("cx", (cx+(pts[i][0]-cx)*k).toFixed(1));
+        circles[i].setAttribute("cy", (cy+(pts[i][1]-cy)*k).toFixed(1));
+      }
+      if(k < 1) requestAnimationFrame(frame); else settle();
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function countUp(el, to, suffix, dur){
+    dur = dur || 900;
+    var t0 = performance.now(), settled = false;
+    function settle(){
+      if(settled) return;
+      settled = true;
+      el.textContent = to + (suffix||"");
+    }
+    setTimeout(settle, dur + 200);
+    function frame(now){
+      if(settled) return;
+      var k = Math.min(1, (now-t0)/dur);
+      var v = Math.round(to * (1-Math.pow(1-k,3)));
+      el.textContent = v + (suffix||"");
+      if(k<1) requestAnimationFrame(frame); else settle();
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function finish(){
+    state.elapsed = Date.now() - state.t0;
+    var score = scoreAll();
+    var d = decide(score);
+    var T = TYPES[d.key];
+    var rarity = rarityOf(score);
+    var achs = achievements(score);
+    var dep = Math.round(5 + (score.S*0.62 + score.P*0.38) * 0.46);
+    var imp = Math.round(4 + (score.I*0.68 + score.E*0.32) * 0.58);
+
+    var now = new Date();
+    var dateStr = now.getFullYear() + "." + pad(now.getMonth()+1) + "." + pad(now.getDate()) + " " + pad(now.getHours()) + ":" + pad(now.getMinutes());
+
+    var dimOrder = ["S","P","I","E","F","R"];
+    var dimHTML = dimOrder.map(function(k){
+      var hot = (k===d.key.split("-")[1]);
+      return '<div class="dim"><span class="dim-name">'+LABEL[k]+'</span>'+
+        '<div class="bar"><i data-w="'+score[k]+'" class="'+(hot?"hot":"")+'"></i></div>'+
+        '<span class="dim-val">'+score[k]+'</span></div>';
+    }).join("");
+
+    var chips = T.tags.map(function(t){ return '<span class="chip">'+t+'</span>'; }).join("");
+    chips += '<span class="chip rare">稀有度 · '+rarity.t+'</span>';
+    if(d.hidden) chips += '<span class="chip hot">隐藏结果</span>';
+
+    var advHTML = T.advice.map(function(a){ return "<li><span>"+a+"</span></li>"; }).join("");
+
+    var achHTML = "";
+    if(achs.length){
+      achHTML = '<hr class="dash"><div class="sec-title">成就徽章</div><div class="ach">' +
+        achs.map(function(a){ return '<span class="medal"><b>GET</b>'+a.t+'</span>'; }).join("") + '</div>';
+    }
+
+    $("#resRoot").innerHTML =
+      '<div class="res-head">'+
+        '<div class="res-code">'+T.code+' / '+(d.hidden?"SPECIAL":(d.quad?QUAD[d.quad].name:""))+'</div>'+
+        '<h2 class="res-name">'+T.name+'</h2>'+
+        '<div class="res-en">'+T.en+'</div>'+
+        '<div class="tagline">'+T.tl+'</div>'+
+        '<div class="chips">'+chips+'</div>'+
+      '</div>'+
+      '<hr class="dash">'+
+      '<div class="chart"><div class="radar-wrap">'+radarSVG(score)+'</div>'+
+      '<div class="dims">'+dimHTML+'</div></div>'+
+      '<hr class="dash">'+
+      '<div class="sec-title">灵魂画像</div>'+
+      '<p class="body-copy">'+T.profile+'</p>'+
+      '<hr class="dash">'+
+      '<div class="sec-title">年度账单预测</div>'+
+      '<div class="bill">'+
+        '<div class="row"><span>存款率</span><span class="num" id="depNum">0%</span></div>'+
+        '<div class="row"><span>冲动消费占比</span><span class="num" id="impNum">0%</span></div>'+
+        '<div class="row"><span>明细</span><span style="max-width:64%;text-align:right">'+T.bill.replace("年度账单预测：","")+'</span></div>'+
+      '</div>'+
+      '<hr class="dash">'+
+      '<div class="sec-title">保命建议</div>'+
+      '<ul class="advice">'+advHTML+'</ul>'+
+      achHTML+
+      '<hr class="dash">'+
+      '<div class="sec-title">你的热梗切片</div>'+
+      '<div class="meme">'+T.meme+'</div>';
+
+    $("#resFoot").textContent = "打印时间 " + dateStr + " · 用时 " + Math.max(1, Math.round(state.elapsed/1000)) + " 秒";
+
+    LAST = {T:T, score:score, rarity:rarity, d:d};
+    show("screen-result");
+    window.scrollTo({top:0, behavior:"auto"});
+
+    animateRadar();
+    countUp($("#depNum"), dep, "%", 1000);
+    countUp($("#impNum"), imp, "%", 1100);
+    setTimeout(function(){
+      var bars = document.querySelectorAll(".bar i");
+      for(var i=0;i<bars.length;i++) bars[i].style.width = bars[i].getAttribute("data-w") + "%";
+    }, 60);
+  }
+
+  function copyResult(){
+    if(!LAST) return;
+    var T = LAST.T, s = LAST.score;
+    var txt = "【QBTI " + T.code + "｜" + T.name + "】\n" +
+      T.tl + "\n" +
+      "蓄水" + s.S + " 计划" + s.P + " 冲动" + s.I + " 情绪" + s.E + " 排面" + s.F + " 抗风险" + s.R + "\n" +
+      "稀有度：" + LAST.rarity.t + "\n" +
+      "（娱乐向测验，结果仅供参考）\n" +
+      "#QBTI #消费人格鉴定所";
+    function done(){
+      var t = $("#toast");
+      t.textContent = "结果文案已复制";
+      t.classList.add("on");
+      setTimeout(function(){ t.classList.remove("on"); }, 1600);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done).catch(fallback);
+    }else{
+      fallback();
+    }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand("copy"); done(); }catch(e){}
+      document.body.removeChild(ta);
+    }
+  }
+
+  /* ---------- events ---------- */
+  $("#startBtn").addEventListener("click", start);
+  $("#prevBtn").addEventListener("click", prev);
+  $("#againBtn").addEventListener("click", function(){
+    show("screen-cover");
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+  $("#copyBtn").addEventListener("click", copyResult);
+
+  document.addEventListener("keydown", function(e){
+    if(!$("#screen-quiz").classList.contains("on")) return;
+    if(e.key >= "1" && e.key <= "4"){
+      var i = parseInt(e.key,10) - 1;
+      if(i < QS[state.idx].o.length){
+        var btns = document.querySelectorAll("#qOpts .opt");
+        pick(i, btns[i]);
+      }
+    }
+    if(e.key === "ArrowLeft") prev();
+  });
+
+  // 日期写入抬头，增加小票感
+  (function(){
+    var n = new Date();
+    $("#ledgerNo").textContent = "NO." + n.getFullYear() + "-" + pad(n.getMonth()+1) + pad(n.getDate());
+  })();
+})();
+</script>
+</body>
+</html>

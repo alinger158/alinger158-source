@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0a0b" />
+  <meta name="description" content="财富盲盒：单场单人的模拟投资比赛，真实历史行情分回合交易，强制平仓结算。" />
+  <title>财富盲盒 · alinger</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230a0a0b'/%3E%3Ctext x='50' y='68' font-size='52' font-family='Helvetica,Arial' fill='%23eceae4' text-anchor='middle'%3Ea%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <div class="frame" aria-hidden="true"></div>
+  <div class="rail" aria-hidden="true">ALINGERCODE.CN</div>
+
+  <header class="header" id="header">
+    <div class="wrap header__bar">
+      <div class="header__left">
+        <a class="mark" href="../index.html">alinger<i class="mark__dot"></i></a>
+        <nav class="nav">
+          <a class="nav__item" href="../index.html">首页</a>
+          <a class="nav__item is-active" href="../projects.html">项目</a>
+          <a class="nav__item" href="../articles.html">文章</a>
+        </nav>
+      </div>
+      <a class="gh" href="https://github.com/alinger158" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="page project" style="--pjc: #d9a13b; --pjr: 217, 161, 59">
+    <div class="wrap">
+      <section class="project__hero reveal">
+        <p class="project__eyebrow">02 / Web 应用 · 回合制</p>
+        <h1 class="project__title">财富盲盒</h1>
+        <p class="project__lead">
+          一场单场、单人参赛的模拟投资比赛。按真实历史行情分回合交易，回合结束强制平仓结算，资金结转，最后按累计收益排名。
+        </p>
+        <div class="actions">
+          <a class="btn btn--key" href="https://github.com/alinger158/wealth-blind-box" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+            <span>GitHub 仓库</span>
+          </a>
+        </div>
+      </section>
+
+      <div class="project__body">
+        <div class="block">
+          <h2 class="label">它是什么</h2>
+          <div class="block__body">
+            <p>
+              选手用虚拟资金在真实走势里下单。每一回合走完就统一强制平仓，收益结转到下一回合，所以比的是这段时间里判断得准不准，而不是谁能一直拿着不动。
+            </p>
+            <p>
+              配套一个全员共用的实时排行榜，名次随着行情跳动；管理员在后台配赛制、控制比赛进程、发布新闻、导出成绩。前端 Vue 3 + Element Plus + ECharts，后端 FastAPI + WebSocket，数据落在 SQLite。
+            </p>
+          </div>
+        </div>
+
+        <div class="block">
+          <h2 class="label">玩法</h2>
+          <div class="block__body">
+            <div class="feats">
+              <div class="feat">
+                <h3 class="feat__name">真实行情</h3>
+                <p class="feat__desc">走势来自历史数据，不是随机数，猜不到也赖不掉。</p>
+              </div>
+              <div class="feat">
+                <h3 class="feat__name">分回合推进</h3>
+                <p class="feat__desc">一回合一段行情，回合之间留出下单和调整的时间。</p>
+              </div>
+              <div class="feat">
+                <h3 class="feat__name">强制平仓</h3>
+                <p class="feat__desc">回合结束统一结算，不留仓，下一回合重新开始。</p>
+              </div>
+              <div class="feat">
+                <h3 class="feat__name">资金结转</h3>
+                <p class="feat__desc">上一回合的盈亏带到下一回合，越往后越看总收益。</p>
+              </div>
+              <div class="feat">
+                <h3 class="feat__name">实时排行榜</h3>
+                <p class="feat__desc">全员共用一张榜，名次随行情变化。</p>
+              </div>
+              <div class="feat">
+                <h3 class="feat__name">管理后台</h3>
+                <p class="feat__desc">配赛制、控进程、发新闻、导出成绩，都在这里。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="block">
+          <h2 class="label">技术</h2>
+          <div class="block__body">
+            <dl class="specs">
+              <div class="spec"><dt>前端</dt><dd>Vue 3 · Element Plus · ECharts</dd></div>
+              <div class="spec"><dt>后端</dt><dd>FastAPI · WebSocket</dd></div>
+              <div class="spec"><dt>数据</dt><dd>SQLite</dd></div>
+              <div class="spec"><dt>形态</dt><dd>单场 · 分回合 · 强制平仓</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="pager">
+          <a href="laiyila.html"><span class="pager__dir">上一项</span><span>莱伊拉桌宠</span></a>
+          <a href="tea-pest-detection.html"><span class="pager__dir">下一项</span><span>茶叶病虫害检测</span></a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__bar">
+      <span class="footer__copy">© <span id="year"></span> alinger</span>
+      <a class="footer__link" href="https://github.com/alinger158" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
