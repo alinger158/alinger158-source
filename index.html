@@ -3,28 +3,121 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="AlingerCode" />
-  <title>AlingerCode</title>
+  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="description" content="Alinger — 独立开发者的项目与文章索引。" />
+  <title>Alinger · 项目与文章</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230a0a0b'/%3E%3Ctext x='50' y='73' font-size='66' font-family='Helvetica,Arial' fill='%23eceae4' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <header class="nav">
-    <div class="container nav__inner">
-      <a href="#" class="nav__logo">AlingerCode</a>
+  <div class="frame" aria-hidden="true"></div>
+  <div class="rail" aria-hidden="true">ALINGERCODE.CN</div>
+
+  <header class="header" id="header">
+    <div class="wrap header__bar">
+      <a class="mark" href="#top">Alinger<i class="mark__dot"></i></a>
+      <nav class="nav">
+        <a class="nav__item" href="#projects"><span class="nav__num">01</span>项目</a>
+        <a class="nav__item" href="#articles"><span class="nav__num">02</span>文章</a>
+      </nav>
     </div>
   </header>
 
-  <main class="hero">
-    <div class="container hero__inner">
-      <h1 class="hero__title">AlingerCode</h1>
-      <p class="hero__sub">个人代码空间</p>
-    </div>
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <p class="kicker reveal">个人索引 <span class="kicker__sep">/</span> 2026</p>
+        <h1 class="display reveal" style="--d:1">Alinger</h1>
+
+        <div class="hero__grid">
+          <p class="statement reveal" style="--d:2">
+            写下代码，也写下过程。
+          </p>
+          <dl class="meta reveal" style="--d:3">
+            <div class="meta__row">
+              <dt>状态</dt>
+              <dd><i class="live"></i>独立开发</dd>
+            </div>
+            <div class="meta__row">
+              <dt>方向</dt>
+              <dd>Web · 工具 · 自动化</dd>
+            </div>
+            <div class="meta__row">
+              <dt>站点</dt>
+              <dd>alingercode.cn</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="wrap">
+        <div class="section__head reveal">
+          <h2 class="section__title"><span class="section__num">01</span>项目</h2>
+          <span class="section__note">04 项</span>
+        </div>
+
+        <a class="row reveal" href="https://github.com/alinger158/wealth-blind-box" target="_blank" rel="noopener">
+          <span class="row__idx">01</span>
+          <span class="row__title">wealth-blind-box</span>
+          <span class="row__meta">回合制 · 2026</span>
+          <span class="row__arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="row reveal" href="https://github.com/alinger158/tea-pest-detection" target="_blank" rel="noopener">
+          <span class="row__idx">02</span>
+          <span class="row__title">tea-pest-detection</span>
+          <span class="row__meta">视觉识别 · 2026</span>
+          <span class="row__arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="row reveal" href="https://github.com/alinger158/yantu" target="_blank" rel="noopener">
+          <span class="row__idx">03</span>
+          <span class="row__title">yantu</span>
+          <span class="row__meta">前端应用 · 2026</span>
+          <span class="row__arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="row reveal" href="https://github.com/alinger158/lipu-chat" target="_blank" rel="noopener">
+          <span class="row__idx">04</span>
+          <span class="row__title">lipu-chat</span>
+          <span class="row__meta">对话系统 · 2026</span>
+          <span class="row__arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="articles">
+      <div class="wrap">
+        <div class="section__head reveal">
+          <h2 class="section__title"><span class="section__num">02</span>文章</h2>
+          <span class="section__note">筹备中</span>
+        </div>
+
+        <article class="row row--static reveal">
+          <span class="row__idx">01</span>
+          <span class="row__title">从零搭一个够用的个人主页</span>
+          <span class="row__meta">2026.12</span>
+          <span class="row__arrow row__arrow--off" aria-hidden="true">—</span>
+        </article>
+        <article class="row row--static reveal">
+          <span class="row__idx">02</span>
+          <span class="row__title">一次前端重写中的取舍</span>
+          <span class="row__meta">2026.11</span>
+          <span class="row__arrow row__arrow--off" aria-hidden="true">—</span>
+        </article>
+        <article class="row row--static reveal">
+          <span class="row__idx">03</span>
+          <span class="row__title">给静态站点加一点克制的动效</span>
+          <span class="row__meta">2026.10</span>
+          <span class="row__arrow row__arrow--off" aria-hidden="true">—</span>
+        </article>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
-    <div class="container footer__inner">
-      <span>© <span id="year"></span> AlingerCode</span>
-      <span>alingercode.cn</span>
+    <div class="wrap footer__bar">
+      <span class="footer__copy">© <span id="year"></span> Alinger</span>
+      <a class="footer__link" href="https://github.com/alinger158" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
   </footer>
 
