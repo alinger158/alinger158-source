@@ -14,7 +14,7 @@
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
-  body{background:radial-gradient(120% 90% at 50% -10%, #fbfcf4 0%, #f2f5e9 42%, #e8eddf 76%, #e2e8d8 100%);min-height:100vh;color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}
+  body{background:radial-gradient(140% 100% at 50% 0%, #f9faf1 0%, #f4f6ea 44%, #edf1e2 76%, #e8edda 100%);min-height:100vh;color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}
   .toolbar{
     position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:20px;
     padding:14px 24px;background:linear-gradient(180deg,rgba(250,251,244,.94),rgba(250,251,244,.66) 70%,rgba(250,251,244,0));
@@ -26,7 +26,7 @@
   #cards{display:flex;flex-direction:column;align-items:center;gap:8mm;padding:8mm}
   .sheet{
     position:relative;width:216mm;height:154mm;flex:0 0 auto;overflow:hidden;background:var(--paper);
-    border-radius:2.4mm;box-shadow:0 2mm 5mm rgba(38,62,44,.06),0 0 0 .3mm rgba(49,92,68,.06);
+    border-radius:3mm;box-shadow:0 1.5mm 4mm rgba(38,62,44,.05);
     break-after:page;page-break-after:always;
     -webkit-print-color-adjust:exact;print-color-adjust:exact;
   }
@@ -51,7 +51,7 @@
   .card-footer .folio{white-space:nowrap;letter-spacing:.1em}
 
   .question-grid{display:grid;grid-template-columns:repeat(3,1fr);flex:1;min-height:0;margin:3mm 0 2mm}
-  .q-item{min-width:0;min-height:0;padding:0 4.5mm;border-right:.25mm dashed rgba(49,92,68,.25)}
+  .q-item{min-width:0;min-height:0;padding:0 4.5mm;border-right:.2mm solid rgba(49,92,68,.18)}
   .q-item:first-child{padding-left:0}
   .q-item:last-child{padding-right:0;border-right:0}
   .q-top{display:flex;align-items:baseline;justify-content:space-between;gap:2mm}
@@ -92,20 +92,10 @@
   .hidden-card .edition{border-color:#a88b4d;color:#80632e}
   .hidden-card .quick-index b{border-color:#a88b4d;color:#80632e}
 
-  .crop{position:absolute;inset:0;pointer-events:none;z-index:5;background:
-    linear-gradient(#475247,#475247) left 0 top 3mm/2.3mm .16mm no-repeat,
-    linear-gradient(#475247,#475247) left 3mm top 0/.16mm 2.3mm no-repeat,
-    linear-gradient(#475247,#475247) right 0 top 3mm/2.3mm .16mm no-repeat,
-    linear-gradient(#475247,#475247) right 3mm top 0/.16mm 2.3mm no-repeat,
-    linear-gradient(#475247,#475247) left 0 bottom 3mm/2.3mm .16mm no-repeat,
-    linear-gradient(#475247,#475247) left 3mm bottom 0/.16mm 2.3mm no-repeat,
-    linear-gradient(#475247,#475247) right 0 bottom 3mm/2.3mm .16mm no-repeat,
-    linear-gradient(#475247,#475247) right 3mm bottom 0/.16mm 2.3mm no-repeat;
-  }
-  .preview-mode{background:radial-gradient(120% 90% at 50% -10%, #fbfcf4 0%, #f2f5e9 42%, #e8eddf 76%, #e2e8d8 100%)}
+  .preview-mode{background:radial-gradient(140% 100% at 50% 0%, #f9faf1 0%, #f4f6ea 44%, #edf1e2 76%, #e8edda 100%)}
   .preview-mode .toolbar{display:none}
   .preview-mode #cards{display:grid;grid-template-columns:repeat(3,max-content);justify-content:center;align-items:start;gap:6mm;padding:6mm}
-  .preview-mode .sheet{display:none;zoom:.48;box-shadow:0 2mm 5mm rgba(38,62,44,.06)}
+  .preview-mode .sheet{display:none;zoom:.48;box-shadow:0 1.5mm 4mm rgba(38,62,44,.05)}
   .preview-mode .sheet.preview-show{display:block}
   @media screen and (max-width:700px){
     .sheet{zoom:var(--fit,1)}
@@ -113,13 +103,17 @@
     .preview-mode #cards{grid-template-columns:1fr;justify-items:center;gap:4mm;padding:4mm 0}
     .preview-mode .sheet{zoom:var(--fit,1)}
   }
+  body.fit-mode .sheet{zoom:var(--fit,1)}
+  body.fit-mode #cards{align-items:center;gap:4mm;padding:4mm 0}
+  body.fit-mode.preview-mode #cards{grid-template-columns:1fr;justify-items:center;gap:4mm;padding:4mm 0}
+  body.fit-mode .toolbar{padding:10px 12px}
+  body.fit-mode .toolbar p{font-size:10.5px}
   @page{size:216mm 154mm;margin:0}
-  @media screen{.crop{display:none}}
   @media print{
     html,body{width:216mm;margin:0;padding:0;background:transparent}
     .toolbar{display:none!important}
-    #cards{display:block;padding:0;margin:0}
-    .sheet{margin:0;box-shadow:none;border-radius:0}
+    #cards{display:block;padding:0!important;margin:0!important;gap:0}
+    .sheet{margin:0;box-shadow:none;border-radius:0;zoom:1!important}
   }
   @media (max-width:700px){
     .toolbar{align-items:flex-start;padding:12px 14px}
@@ -179,7 +173,7 @@
   ];
   var root=document.getElementById("cards");
   function pad(n){return n<10?"0"+n:""+n}
-  function crops(){return '<i class="crop" aria-hidden="true"></i>'}
+  function crops(){return ''}
   function back(id){return '<section class="sheet back" id="'+id+'"><img class="bg" src="qbti-card-assets/back-bg.jpg" alt="智能金融协会卡片背面">'+crops()+'</section>'}
   function header(meta){return '<header class="card-header"><div class="brand"><b>QBTI</b><span>消费人格鉴定所</span></div><div class="meta">'+meta+'</div></header>'}
   function footer(left,right){return '<footer class="card-footer"><span>'+left+'</span><span class="folio">'+right+'</span></footer>'}
@@ -214,6 +208,7 @@
     var fitSheet=function(){
       var scale=Math.min(1,(document.documentElement.clientWidth-14)/816.4);
       document.documentElement.style.setProperty("--fit",scale.toFixed(4));
+      document.body.classList.toggle("fit-mode",scale<0.999);
     };
     fitSheet();
     window.addEventListener("resize",fitSheet);
