@@ -44,7 +44,7 @@
             <p>给定两个整数 <code>n</code> 和 <code>k</code>，需要构造一个长度为 <code>n</code> 的 01 串，每个位置都可以选择 <code>0</code> 或 <code>1</code>。</p>
             <p>对于一个 01 串，其中每个全为 <code>1</code> 的连续子区间都会产生一次共鸣。</p>
             <p>例如：</p>
-            <pre><code>1101</code></pre>
+            <pre data-lang="C++"><code class="language-cpp">1101</code></pre>
             <p>其中全为 <code>1</code> 的连续子区间有 <code>[1,1]</code>、<code>[2,2]</code>、<code>[1,2]</code> 和 <code>[4,4]</code>，因此共鸣次数为 <code>4</code>。</p>
             <p>现在需要统计所有长度为 <code>n</code> 的 01 串中，共鸣次数<strong>不少于 <code>k</code></strong> 的方案数，答案对 <code>10^9+7</code> 取模。</p>
             <h2>二、DP 设计与状态转移</h2>
@@ -58,32 +58,32 @@
             <li><code>c</code>：当前末尾连续 <code>1</code> 的长度。</li>
             </ul>
             <p>定义三维 DP：</p>
-            <pre><code>f[i][j][c]</code></pre>
+            <pre data-lang="C++"><code class="language-cpp">f[i][j][c]</code></pre>
             <p>表示已经处理前 <code>i</code> 个位置，共鸣次数为 <code>j</code>，末尾连续 <code>1</code> 的长度为 <code>c</code> 的方案数。</p>
             <p>这里有两个细节需要处理：</p>
             <p>首先，题目只关心共鸣次数是否达到 <code>k</code>，因此当 <code>j</code> 达到 <code>k</code> 后，就不需要继续区分更大的数值，统一记为 <code>k</code> 即可。</p>
             <p>其次，由于 <code>k</code> 最大为 <code>100</code>，而连续 <code>14</code> 个 <code>1</code> 本身就能产生：</p>
-            <pre><code>1 + 2 + ... + 14 = 105</code></pre>
+            <pre data-lang="C++"><code class="language-cpp">1 + 2 + ... + 14 = 105</code></pre>
             <p>次共鸣。</p>
             <p>所以，当连续 <code>1</code> 的长度达到 <code>14</code> 时，共鸣次数一定已经达到 <code>k</code>，后续也不需要再区分更大的连续长度。因此，<code>c</code> 最大只需要记录到 <code>14</code>。</p>
             <p>接下来考虑状态转移：</p>
             <p><strong>当前位置选择 <code>0</code></strong></p>
             <p>连续的 <code>1</code> 被打断，连续长度清零，共鸣次数不变：</p>
-            <pre><code>f[i+1][j][0] += f[i][j][c]</code></pre>
+            <pre data-lang="C++"><code class="language-cpp">f[i+1][j][0] += f[i][j][c]</code></pre>
             <p><strong>当前位置选择 <code>1</code></strong></p>
             <p>连续长度增加 <code>1</code>，同时新增 <code>c+1</code> 次共鸣：</p>
-            <pre><code>nj = min(k, j + c + 1)
+            <pre data-lang="C++"><code class="language-cpp">nj = min(k, j + c + 1)
 nc = min(14, c + 1)
 
 f[i+1][nj][nc] += f[i][j][c]</code></pre>
             <p><strong>初始化：</strong></p>
             <p>开始时还没有处理任何位置，共鸣次数和连续长度均为 <code>0</code>：</p>
-            <pre><code>f[0][0][0] = 1</code></pre>
+            <pre data-lang="C++"><code class="language-cpp">f[0][0][0] = 1</code></pre>
             <p>处理完所有位置后，将共鸣次数达到 <code>k</code> 的所有状态累加，就是最终答案：</p>
-            <pre><code>ans = Σ f[n][k][c]  (0 ≤ c ≤ 14)</code></pre>
+            <pre data-lang="C++"><code class="language-cpp">ans = Σ f[n][k][c]  (0 ≤ c ≤ 14)</code></pre>
             <p>另外，当 <code>k == 0</code> 时，所有 01 串都满足条件，直接返回 <code>2^n</code> 即可。</p>
             <h2>三、代码实现</h2>
-            <pre><code>#include&lt;bits/stdc++.h&gt;
+            <pre data-lang="C++"><code class="language-cpp">#include&lt;bits/stdc++.h&gt;
 using namespace std;
 typedef long long ll;
 
@@ -145,7 +145,7 @@ signed main(){
             <li><strong>空间复杂度：</strong><code>O(n * k * 15)</code></li>
             </ul>
             <p>另外，由于每一层 DP 只依赖上一层的状态，我们还可以使用1个中间数组进行滚动更新，将空间复杂度进一步优化为：</p>
-            <pre><code>O(k * 15)</code></pre>
+            <pre data-lang="C++"><code class="language-cpp">O(k * 15)</code></pre>
             <p>不过，相较于本题的整体规模，这一优化带来的实际收益并不大。</p>
       </div>
 
@@ -166,6 +166,8 @@ signed main(){
     </div>
   </footer>
 
-  <script src="../js/main.js?v=20261223"></script>
+  <script src="../js/vendor/highlight.min.js" defer></script>
+  <script src="../js/code.js" defer></script>
+  <script src="../js/main.js?v=20261223" defer></script>
 </body>
 </html>

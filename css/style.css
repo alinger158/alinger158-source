@@ -27,6 +27,12 @@
     radial-gradient(70% 100% at 2% 106%, rgba(123, 212, 255, 0.14), transparent 64%),
     #181425;
   --spark: rgba(255, 255, 255, 0.5);
+  --code-key: #e08a5e;
+  --code-num: #d8b46a;
+  --code-str: #8fca8a;
+  --code-fn: #9db8ff;
+  --code-com: #7f7d75;
+  --code-type: #b79bff;
   color-scheme: dark;
 }
 
@@ -53,6 +59,12 @@ html[data-theme="light"] {
     radial-gradient(70% 100% at 2% 106%, rgba(70, 150, 190, 0.14), transparent 64%),
     #ece5f8;
   --spark: rgba(var(--ink-rgb), 0.3);
+  --code-key: #a83a14;
+  --code-num: #7d5406;
+  --code-str: #2f6b28;
+  --code-fn: #2a4c8c;
+  --code-com: #8c8677;
+  --code-type: #5942c4;
   color-scheme: light;
 }
 
@@ -79,6 +91,12 @@ html[data-theme="laiyila"] {
     radial-gradient(70% 100% at 2% 106%, rgba(123, 212, 255, 0.18), transparent 64%),
     #241b44;
   --spark: rgba(255, 255, 255, 0.6);
+  --code-key: #d7a8ff;
+  --code-num: #e2c27e;
+  --code-str: #9ed8b2;
+  --code-fn: #8ec5ff;
+  --code-com: #817aa6;
+  --code-type: #b79bff;
   color-scheme: dark;
 }
 
@@ -856,6 +874,66 @@ html[data-theme="light"] .btn--key:hover {
   background: rgba(var(--ink-rgb), 0.06);
 }
 .prose pre code { padding: 0; background: none; }
+.prose pre[data-lang] {
+  position: relative;
+  padding-top: 30px;
+}
+.prose pre[data-lang]::before {
+  content: attr(data-lang);
+  position: absolute;
+  top: 9px;
+  left: 17px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+.prose pre[data-lang]::after {
+  content: "";
+  position: absolute;
+  left: 17px;
+  right: 17px;
+  top: 26px;
+  height: 1px;
+  background: var(--line-soft);
+}
+.prose pre code .hljs-comment,
+.prose pre code .hljs-quote {
+  color: var(--code-com);
+  font-style: italic;
+}
+.prose pre code .hljs-keyword,
+.prose pre code .hljs-selector-tag {
+  color: var(--code-key);
+}
+.prose pre code .hljs-number,
+.prose pre code .hljs-literal,
+.prose pre code .hljs-symbol {
+  color: var(--code-num);
+}
+.prose pre code .hljs-string,
+.prose pre code .hljs-regexp,
+.prose pre code .hljs-addition {
+  color: var(--code-str);
+}
+.prose pre code .hljs-title,
+.prose pre code .hljs-title.function_ {
+  color: var(--code-fn);
+}
+.prose pre code .hljs-type,
+.prose pre code .hljs-class .hljs-title,
+.prose pre code .hljs-meta,
+.prose pre code .hljs-built_in {
+  color: var(--code-type);
+}
+.prose pre code .hljs-operator,
+.prose pre code .hljs-punctuation {
+  color: rgba(var(--ink-rgb), 0.55);
+}
+.prose pre code .hljs-variable,
+.prose pre code .hljs-attr {
+  color: rgba(var(--ink-rgb), 0.88);
+}
 .prose blockquote {
   margin: 1.7em 0;
   padding: 2px 0 2px 18px;

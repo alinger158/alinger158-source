@@ -55,9 +55,9 @@
             <p><strong>1. DFS 枚举所有路径</strong></p>
             <p>从左上角开始，每次向右或向下移动，到达终点后计算表达式的值，判断是否能被 <code>k</code> 整除。</p>
             <p>但一个 <code>n × m</code> 的矩阵共有：</p>
-            <pre><code>C(n + m - 2, n - 1)</code></pre>
+            <pre data-lang="C++"><code class="language-cpp">C(n + m - 2, n - 1)</code></pre>
             <p>条合法路径。当 <code>n = m = 100</code> 时：</p>
-            <pre><code>C(198, 99) ≈ 2.27 × 10^58</code></pre>
+            <pre data-lang="C++"><code class="language-cpp">C(198, 99) ≈ 2.27 × 10^58</code></pre>
             <p>因此，DFS 的时间复杂度为 <code>O(C(n + m - 2, n - 1) * (n + m))</code>，显然会超时。</p>
             <p><strong>2. 枚举并保存所有状态</strong></p>
             <p>既然 DFS 会重复搜索，我又考虑能否枚举所有可能的路径状态并保存下来，再统一计算。</p>
@@ -72,7 +72,7 @@
             <h2>四、优化思路：状态压缩 DP</h2>
             <h2>4.1 设计 DP 状态</h2>
             <p>首先，由于乘法的优先性，我们可以将整个表达式看作若干个乘法项通过加减号连接的形式：</p>
-            <pre><code>X1 + X2 - X3 + ...</code></pre>
+            <pre data-lang="C++"><code class="language-cpp">X1 + X2 - X3 + ...</code></pre>
             <p>因此，可以将当前表达式的计算过程拆分为三个部分：</p>
             <ul>
             <li><code>sum</code>：已经结算完成的部分，即之前所有乘法项经过加减运算后的结果。</li>
@@ -80,7 +80,7 @@
             <li><code>cur</code>：当前正在拼接的数字。</li>
             </ul>
             <p>例如，对于表达式：</p>
-            <pre><code>12+34*5-6</code></pre>
+            <pre data-lang="C++"><code class="language-cpp">12+34*5-6</code></pre>
             <p>当处理到数字 <code>5</code> 时，当前状态为：</p>
             <ul>
             <li><code>sum = 12</code></li>
@@ -90,39 +90,39 @@
             <p>其中，<code>34</code> 还没有加入 <code>sum</code>，因为后面可能继续进行乘法运算。</p>
             <p>由于最终只需要判断表达式的值能否被 <code>k</code> 整除，因此没有必要保存三个变量的真实数值，只需要保存它们对 <code>k</code> 取模后的结果。</p>
             <p>于是定义：</p>
-            <pre><code>dp[i][j][sum][mul][cur]</code></pre>
+            <pre data-lang="C++"><code class="language-cpp">dp[i][j][sum][mul][cur]</code></pre>
             <p>表示到达位置 <code>(i, j)</code>，当前三个计算状态分别为 <code>sum</code>、<code>mul</code>、<code>cur</code> 的路径数量。</p>
             <h2>4.2 状态转移：如何处理字符串？</h2>
             <p>每次向右或向下移动时，根据新经过的字符更新状态，分为两种情况：</p>
             <p><strong>情况一：遇到数字</strong></p>
             <p>将新数字 <code>d</code> 拼接到当前数字后面：</p>
-            <pre><code>cur&#x27; = (cur * 10 + d) % k</code></pre>
+            <pre data-lang="C++"><code class="language-cpp">cur&#x27; = (cur * 10 + d) % k</code></pre>
             <p><code>sum</code> 和 <code>mul</code> 保持不变。</p>
             <p><strong>情况二：遇到运算符</strong></p>
             <ul>
             <li><strong>遇到 <code>+</code>：</strong> 结算当前乘法项，并将下一项的符号设为正。</li>
             </ul>
-            <pre><code>sum&#x27; = (sum + mul * cur) % k
+            <pre data-lang="C++"><code class="language-cpp">sum&#x27; = (sum + mul * cur) % k
 mul&#x27; = 1 % k</code></pre>
             <ul>
             <li><strong>遇到 <code>-</code>：</strong> 同样先结算当前乘法项，将下一项的符号设为负。</li>
             </ul>
-            <pre><code>sum&#x27; = (sum + mul * cur) % k
+            <pre data-lang="C++"><code class="language-cpp">sum&#x27; = (sum + mul * cur) % k
 mul&#x27; = (k - 1) % k</code></pre>
             <ul>
             <li><strong>遇到 <code>*</code>：</strong> 不结算当前乘法项，只更新累计乘积。</li>
             </ul>
-            <pre><code>mul&#x27; = (mul * cur) % k</code></pre>
+            <pre data-lang="C++"><code class="language-cpp">mul&#x27; = (mul * cur) % k</code></pre>
             <p>遇到运算符后，统一将 <code>cur</code> 清零，等待拼接下一个数字。</p>
             <p>另外，如果连续出现两个运算符，则舍弃这条路径。</p>
             <h2>4.3 状态压缩与 DP 实现</h2>
             <p>由于 <code>sum</code>、<code>mul</code>、<code>cur</code> 的取值范围都是 <code>0 ~ k-1</code>，我们可以使用 <code>k</code> 进制将三个状态压缩成一个整数 <code>id</code>：</p>
-            <pre><code>id = (sum * k + mul) * k + cur</code></pre>
+            <pre data-lang="C++"><code class="language-cpp">id = (sum * k + mul) * k + cur</code></pre>
             <p>解码时，通过取模和整除即可还原三个变量。这样，原本的五维 DP 就可以压缩为：</p>
-            <pre><code>dp[i][j][id]</code></pre>
+            <pre data-lang="C++"><code class="language-cpp">dp[i][j][id]</code></pre>
             <p>其中 <code>id</code> 的范围为 <code>0 ~ k^3-1</code>，空间复杂度为 <code>O(n * m * k^3)</code>。</p>
             <p>代码中的 <code>id()</code> 和 <code>cau()</code> 分别负责状态编码与解码：</p>
-            <pre><code>int id(int sum, int mul, int cur){
+            <pre data-lang="C++"><code class="language-cpp">int id(int sum, int mul, int cur){
     return (sum * k + mul) * k + cur;
 }
 
@@ -141,7 +141,7 @@ void cau(int x, int&amp; sum, int&amp; mul, int&amp; cur){
             <p>这里需要注意，状态编码最好使用 <code>k</code> 进制：因为三个变量的取值范围恰好都是 <code>0 ~ k-1</code>，使用更小的进制会产生编码冲突，使用更大的进制则会引入无效状态，增加空间开销。如这里使用25进制就导致了内存超限</p>
             <figure class="prose__figure"><img src="../assets/articles/hdu-2025-spring/img1.png" alt="" loading="lazy" /></figure>
             <h2>五、代码实现</h2>
-            <pre><code>#include&lt;bits/stdc++.h&gt;
+            <pre data-lang="C++"><code class="language-cpp">#include&lt;bits/stdc++.h&gt;
 using namespace std;
 typedef long long ll;
 const int mod = 1e9+7;
@@ -266,13 +266,13 @@ signed main(){
             <p>这道题的时间和空间开销都比较明显，而且杭电的题目有时卡常比较严格，因此还有一些值得考虑的优化方向。</p>
             <h2>7.1 滚动数组优化空间</h2>
             <p>目前的 DP 使用：</p>
-            <pre><code>int f[105][105][8005];</code></pre>
+            <pre data-lang="C++"><code class="language-cpp">int f[105][105][8005];</code></pre>
             <p>但我们可以发现，每个位置只会从左边和上边转移过来。</p>
             <p>因此，处理完一行之后，后续只需要保留当前行和下一行的数据。</p>
             <p>可以将空间从：</p>
-            <pre><code>O(n * m * k^3)</code></pre>
+            <pre data-lang="C++"><code class="language-cpp">O(n * m * k^3)</code></pre>
             <p>优化为：</p>
-            <pre><code>O(m * k^3)</code></pre>
+            <pre data-lang="C++"><code class="language-cpp">O(m * k^3)</code></pre>
             <p>具体实现时，维护两行 DP 数组即可。处理完当前行后交换两行，并清空下一行的数组。</p>
             <p>实测发现内存的占用大大减少</p>
             <figure class="prose__figure"><img src="../assets/articles/hdu-2025-spring/img2.png" alt="" loading="lazy" /></figure>
@@ -295,6 +295,8 @@ signed main(){
     </div>
   </footer>
 
-  <script src="../js/main.js?v=20261223"></script>
+  <script src="../js/vendor/highlight.min.js" defer></script>
+  <script src="../js/code.js" defer></script>
+  <script src="../js/main.js?v=20261223" defer></script>
 </body>
 </html>

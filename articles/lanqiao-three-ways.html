@@ -67,7 +67,7 @@
             <p>对于每次区间修改，使用 <code>lower_bound(l)</code> 找到第一个下标不小于 <svg aria-hidden="true" focusable="false" role="img" style="vertical-align: -0.025ex;width: 0.674ex;height: auto;max-width: 100%;" viewbox="0 -694 298 705" xmlns="http://www.w3.org/2000/svg"><g fill="currentColor" stroke="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path d="M117 59Q117 26 142 26Q179 26 205 131Q211 151 215 152Q217 153 225 153H229Q238 153 241 153T246 151T248 144Q247 138 245 128T234 90T214 43T183 6T137 -11Q101 -11 70 11T38 85Q38 97 39 102L104 360Q167 615 167 623Q167 626 166 628T162 632T157 634T149 635T141 636T132 637T122 637Q112 637 109 637T101 638T95 641T94 647Q94 649 96 661Q101 680 107 682T179 688Q194 689 213 690T243 693T254 694Q266 694 266 686Q266 675 193 386T118 83Q118 81 118 75T117 65V59Z" data-c="1D459"></path></g></g></g></svg> 的位置，然后向后遍历，直到下标超过 <svg aria-hidden="true" focusable="false" role="img" style="vertical-align: -0.025ex;width: 1.02ex;height: auto;max-width: 100%;" viewbox="0 -442 451 453" xmlns="http://www.w3.org/2000/svg"><g fill="currentColor" stroke="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path d="M21 287Q22 290 23 295T28 317T38 348T53 381T73 411T99 433T132 442Q161 442 183 430T214 408T225 388Q227 382 228 382T236 389Q284 441 347 441H350Q398 441 422 400Q430 381 430 363Q430 333 417 315T391 292T366 288Q346 288 334 299T322 328Q322 376 378 392Q356 405 342 405Q286 405 239 331Q229 315 224 298T190 165Q156 25 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 114 189T154 366Q154 405 128 405Q107 405 92 377T68 316T57 280Q55 278 41 278H27Q21 284 21 287Z" data-c="1D45F"></path></g></g></g></svg>。</p>
             <p>对于遍历到的每个位置，执行一次 Log 操作，并根据修改前后的差值更新总和。如果修改后的数值已经不超过 <svg aria-hidden="true" focusable="false" role="img" style="vertical-align: 0px;width: 1.131ex;height: auto;max-width: 100%;" viewbox="0 -666 500 666" xmlns="http://www.w3.org/2000/svg"><g fill="currentColor" stroke="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mn"><path d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z" data-c="32"></path></g></g></g></svg>，就将这个位置从 <code>map</code> 中删除；否则更新它对应的数值。</p>
             <p>这样一来，每次操作就只需要遍历区间内仍然需要修改的位置，而不必扫描整个区间。</p>
-            <pre><code>#include&lt;bits/stdc++.h&gt;
+            <pre data-lang="C++"><code class="language-cpp">#include&lt;bits/stdc++.h&gt;
 using namespace std;
 typedef long long ll;
 const int N = 1e5+5;
@@ -133,7 +133,7 @@ signed main(){
             <p>另外，令 <code>fa[n+1]=n+1</code>，作为哨兵节点，表示后面已经没有需要修改的位置。</p>
             <p>每次操作时，从 <code>find(l)</code> 开始处理。如果当前位置经过 Log 操作后变成了不超过 <svg aria-hidden="true" focusable="false" role="img" style="vertical-align: 0px;width: 1.131ex;height: auto;max-width: 100%;" viewbox="0 -666 500 666" xmlns="http://www.w3.org/2000/svg"><g fill="currentColor" stroke="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mn"><path d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z" data-c="32"></path></g></g></g></svg> 的数，就令 <code>fa[c]=find(c+1)</code>，将它指向右边第一个尚未稳定的位置。之后继续处理下一个位置，直到超过 <svg aria-hidden="true" focusable="false" role="img" style="vertical-align: -0.025ex;width: 1.02ex;height: auto;max-width: 100%;" viewbox="0 -442 451 453" xmlns="http://www.w3.org/2000/svg"><g fill="currentColor" stroke="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path d="M21 287Q22 290 23 295T28 317T38 348T53 381T73 411T99 433T132 442Q161 442 183 430T214 408T225 388Q227 382 228 382T236 389Q284 441 347 441H350Q398 441 422 400Q430 381 430 363Q430 333 417 315T391 292T366 288Q346 288 334 299T322 328Q322 376 378 392Q356 405 342 405Q286 405 239 331Q229 315 224 298T190 165Q156 25 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 114 189T154 366Q154 405 128 405Q107 405 92 377T68 316T57 280Q55 278 41 278H27Q21 284 21 287Z" data-c="1D45F"></path></g></g></g></svg>。</p>
             <p>这样就可以利用并查集的路径压缩，快速跳过已经稳定的位置。</p>
-            <pre><code>#include&lt;bits/stdc++.h&gt;
+            <pre data-lang="C++"><code class="language-cpp">#include&lt;bits/stdc++.h&gt;
 using namespace std;
 typedef long long ll;
 const int N = 1e5+5;
@@ -203,7 +203,7 @@ signed main(){
             <p>否则，就继续向下查找需要修改的位置。当递归到叶子节点时，说明已经找到具体的位置，对该位置执行一次 Log 操作，并更新对应的 <code>sum</code> 和 <code>maxv</code>。</p>
             <p>最后，在递归返回时，通过 <code>push_up</code> 更新父节点维护的区间信息。</p>
             <p>这样，我们就可以利用区间最大值跳过已经稳定的区间，减少不必要的修改。</p>
-            <pre><code>#include&lt;bits/stdc++.h&gt;
+            <pre data-lang="C++"><code class="language-cpp">#include&lt;bits/stdc++.h&gt;
 using namespace std;
 typedef long long ll;
 const int MAXN = 1e5+5;
@@ -303,6 +303,8 @@ int main(){
     </div>
   </footer>
 
-  <script src="../js/main.js?v=20261223"></script>
+  <script src="../js/vendor/highlight.min.js" defer></script>
+  <script src="../js/code.js" defer></script>
+  <script src="../js/main.js?v=20261223" defer></script>
 </body>
 </html>
