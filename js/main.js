@@ -33,7 +33,7 @@ onScroll();
 // 主题切换：深色 / 浅色 / 莱伊拉
 const themeColor = {
   dark: '#131316',
-  light: '#f3efe4',
+  light: '#ffffff',
   laiyila: '#191430',
 };
 

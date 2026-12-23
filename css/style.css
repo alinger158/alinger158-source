@@ -37,33 +37,33 @@
 }
 
 html[data-theme="light"] {
-  --bg: #f3efe4;
-  --bg-rgb: 243, 239, 228;
-  --ink: #1d1b16;
-  --ink-rgb: 29, 27, 22;
-  --ink-soft: rgba(var(--ink-rgb), 0.74);
-  --muted: #6b6659;
-  --line: rgba(var(--ink-rgb), 0.18);
-  --line-soft: rgba(var(--ink-rgb), 0.1);
+  --bg: #ffffff;
+  --bg-rgb: 255, 255, 255;
+  --ink: #17171b;
+  --ink-rgb: 23, 23, 27;
+  --ink-soft: rgba(var(--ink-rgb), 0.76);
+  --muted: #6c6c74;
+  --line: rgba(var(--ink-rgb), 0.15);
+  --line-soft: rgba(var(--ink-rgb), 0.08);
   --accent: #b8451d;
-  --accent-ink: #fdf8ee;
-  --surface: #ebe5d5;
-  --surface-2: #efeada;
-  --hover-bg: #e9e3d2;
+  --accent-ink: #ffffff;
+  --surface: #f6f6f7;
+  --surface-2: #fafafa;
+  --hover-bg: #f3f3f5;
   --feature-bg:
-    radial-gradient(86% 130% at 84% 10%, rgba(124, 96, 210, 0.16), transparent 62%),
-    radial-gradient(70% 100% at 2% 106%, rgba(70, 150, 190, 0.1), transparent 64%),
-    #f1ecf9;
+    radial-gradient(86% 130% at 84% 10%, rgba(124, 96, 210, 0.13), transparent 62%),
+    radial-gradient(70% 100% at 2% 106%, rgba(70, 150, 190, 0.08), transparent 64%),
+    #ffffff;
   --feature-bg-hover:
-    radial-gradient(86% 130% at 84% 10%, rgba(124, 96, 210, 0.24), transparent 62%),
-    radial-gradient(70% 100% at 2% 106%, rgba(70, 150, 190, 0.14), transparent 64%),
-    #ece5f8;
-  --spark: rgba(var(--ink-rgb), 0.3);
+    radial-gradient(86% 130% at 84% 10%, rgba(124, 96, 210, 0.19), transparent 62%),
+    radial-gradient(70% 100% at 2% 106%, rgba(70, 150, 190, 0.11), transparent 64%),
+    #fbfaff;
+  --spark: rgba(var(--ink-rgb), 0.26);
   --code-key: #a83a14;
   --code-num: #7d5406;
   --code-str: #2f6b28;
   --code-fn: #2a4c8c;
-  --code-com: #8c8677;
+  --code-com: #8a8a90;
   --code-type: #5942c4;
   color-scheme: light;
 }
@@ -752,7 +752,7 @@ html[data-theme="light"] .btn--key,
 html[data-theme="light"] .btn--key:hover {
   border-color: var(--pjc-d, var(--pjc));
   background: var(--pjc-d, var(--pjc));
-  color: #fdf8ee;
+  color: #ffffff;
   filter: none;
 }
 .hint {
@@ -1086,7 +1086,7 @@ html[data-theme="light"] .btn--key:hover {
   border: 1px solid rgba(var(--ink-rgb), 0.35);
 }
 .themes__sw--dark { background: #1b1b1f; }
-.themes__sw--light { background: #f3efe4; }
+.themes__sw--light { background: #ffffff; }
 .themes__sw--laiyila { background: linear-gradient(135deg, #c9b3ff, #6d5bb8); }
 
 /* 头像 */
