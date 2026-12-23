@@ -84,13 +84,19 @@ body {
   height: 84px;
 }
 
+.header__left {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
 .mark {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   color: var(--ink);
   text-decoration: none;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: -0.02em;
 }
@@ -102,29 +108,37 @@ body {
   display: block;
 }
 
-.nav { display: flex; gap: 34px; }
+.header__gh {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 9px 0;
+  transition: color 0.2s ease;
+}
+.header__gh:hover { color: var(--ink); }
+
+.nav { display: flex; gap: 4px; }
 
 .nav__item {
   display: inline-flex;
-  align-items: baseline;
-  gap: 8px;
-  color: rgba(236, 234, 228, 0.62);
+  align-items: center;
+  color: rgba(236, 234, 228, 0.66);
   text-decoration: none;
-  font-size: 14px;
-  padding-bottom: 5px;
-  border-bottom: 1px solid transparent;
-  transition: color 0.2s ease, border-color 0.2s ease;
+  font-size: 15px;
+  letter-spacing: 0.01em;
+  padding: 9px 15px;
+  transition: color 0.2s ease, background 0.2s ease;
 }
-.nav__num {
-  font-family: var(--mono);
-  font-size: 9.5px;
-  letter-spacing: 0.1em;
-  color: rgba(236, 234, 228, 0.35);
-  transition: color 0.2s ease;
+.nav__item:hover {
+  color: var(--ink);
+  background: rgba(236, 234, 228, 0.05);
 }
-.nav__item:hover { color: var(--ink); border-bottom-color: var(--line); }
-.nav__item.is-active { color: var(--ink); border-bottom-color: var(--ink); }
-.nav__item.is-active .nav__num { color: var(--accent); }
+.nav__item.is-active {
+  color: var(--ink);
+  background: rgba(236, 234, 228, 0.08);
+}
 
 /* 首屏 */
 .hero { padding: 14vh 0 clamp(48px, 8vh, 80px); }
@@ -159,6 +173,76 @@ body {
   color: var(--ink-soft);
   text-wrap: pretty;
 }
+
+/* 首页入口 */
+.entries { border-top: 1px solid var(--line); }
+
+.entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: start;
+  padding: 34px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+}
+.entry::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 1px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.entry:hover::after { transform: scaleX(1); }
+
+.entry__idx {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  padding-top: 8px;
+  transition: color 0.25s ease;
+}
+.entry__body { display: block; min-width: 0; }
+.entry__title {
+  display: block;
+  font-size: clamp(24px, 2.8vw, 32px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.entry__desc {
+  display: block;
+  margin-top: 12px;
+  max-width: 38em;
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: var(--ink-soft);
+}
+.entry__meta {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+  padding-top: 8px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.entry__arrow { transition: transform 0.3s ease, color 0.3s ease; }
+
+.entry:hover .entry__title { transform: translateX(10px); }
+.entry:hover .entry__idx { color: var(--accent); }
+.entry:hover .entry__arrow { color: var(--ink); transform: translate(3px, -3px); }
 
 /* 关于 */
 .about {
@@ -358,7 +442,17 @@ body {
   .frame { display: none; }
   .wrap { padding: 0 22px; }
   .header__bar { height: 66px; }
-  .nav { gap: 22px; }
+  .header__left { gap: 10px; }
+  .header__gh { display: none; }
+  .nav { gap: 0; }
+  .nav__item { font-size: 14px; padding: 8px 9px; }
+  .entry {
+    grid-template-columns: 26px minmax(0, 1fr);
+    gap: 14px;
+    padding: 26px 0;
+  }
+  .entry__meta { display: none; }
+  .entry__desc { font-size: 13.5px; margin-top: 10px; }
   .hero { padding: 10vh 0 56px; }
   .kicker { margin-bottom: 22px; letter-spacing: 0.14em; }
   .about {

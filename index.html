@@ -15,11 +15,15 @@
 
   <header class="header" id="header">
     <div class="wrap header__bar">
-      <a class="mark" href="index.html">alinger<i class="mark__dot"></i></a>
-      <nav class="nav">
-        <a class="nav__item" href="projects.html"><span class="nav__num">01</span>项目</a>
-        <a class="nav__item" href="articles.html"><span class="nav__num">02</span>文章</a>
-      </nav>
+      <div class="header__left">
+        <a class="mark" href="index.html">alinger<i class="mark__dot"></i></a>
+        <nav class="nav">
+          <a class="nav__item is-active" href="index.html">首页</a>
+          <a class="nav__item" href="projects.html">项目</a>
+          <a class="nav__item" href="articles.html">文章</a>
+        </nav>
+      </div>
+      <a class="header__gh" href="https://github.com/alinger158" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
   </header>
 
@@ -34,15 +38,36 @@
       </div>
     </section>
 
+    <section class="wrap entries reveal">
+      <a class="entry" href="projects.html">
+        <span class="entry__idx">01</span>
+        <span class="entry__body">
+          <span class="entry__title">项目</span>
+          <span class="entry__desc">
+            做过的 Web 应用、识别工具与对话系统。点进去可以看每个项目的细节和源码。
+          </span>
+        </span>
+        <span class="entry__meta">04 项 <i class="entry__arrow" aria-hidden="true">↗</i></span>
+      </a>
+
+      <a class="entry" href="articles.html">
+        <span class="entry__idx">02</span>
+        <span class="entry__body">
+          <span class="entry__title">文章</span>
+          <span class="entry__desc">
+            写下的过程与取舍：怎么做，以及为什么这么做。篇幅不长，尽量说清楚。
+          </span>
+        </span>
+        <span class="entry__meta">03 篇 <i class="entry__arrow" aria-hidden="true">↗</i></span>
+      </a>
+    </section>
+
     <section class="wrap">
       <div class="about">
         <h2 class="label reveal">关于</h2>
         <div class="about__text reveal" style="--d:1">
           <p>
             喜欢从最小能用的版本开始，再一点点打磨到顺手。相比复杂，更在意清楚、耐用，和读起来舒服。
-          </p>
-          <p>
-            这里放两件事：做过的东西，和写下来的过程。
           </p>
 
           <dl class="meta">
@@ -60,23 +85,6 @@
             </div>
           </dl>
         </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="wrap">
-        <a class="row reveal" href="projects.html">
-          <span class="row__idx">01</span>
-          <span class="row__title">项目</span>
-          <span class="row__meta">04 项</span>
-          <span class="row__arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="row reveal" href="articles.html">
-          <span class="row__idx">02</span>
-          <span class="row__title">文章</span>
-          <span class="row__meta">03 篇</span>
-          <span class="row__arrow" aria-hidden="true">↗</span>
-        </a>
       </div>
     </section>
   </main>
